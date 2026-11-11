@@ -1,0 +1,157 @@
+\section{Small-dimensional witnesses}
+\label{sec:finite-witnesses}
+We give a fully separable five-qubit example and a sparse pure-state family.
+
+\begin{theorem}[A fully separable five-qubit witness]\label{thm:conditioned-witness}
+Let $A,B,C,D,Q$ be qubits and define
+\begin{equation}\label{eq:cq-witness}
+ \rho=\sum_xp_x\ket{x}\bra{x}_{ABCD}\otimes
+       \frac{\ket{r_x}\bra{r_x}}{\langle r_x|r_x\rangle},
+\end{equation}
+using the following seven rows. The four-bit strings are ordered $ABCD$.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$x$ & $p_x$ & unnormalized $r_x$ on $Q$\\\midrule
+$0100$ & $3/28$ & $(1,32)$\\
+$0010$ & $8/28$ & $(1,0)$\\
+$0110$ & $1/28$ & $(-3,32)$\\
+$1110$ & $1/28$ & $(0,1)$\\
+$1101$ & $9/28$ & $(1,32)$\\
+$0111$ & $1/28$ & $(1,8)$\\
+$1111$ & $5/28$ & $(0,1)$\\\bottomrule
+\end{tabular}
+\end{center}
+This state is fully separable, has rational matrix entries, and obeys the
+exact outward-rounded interval, in bits,
+\begin{equation}\label{eq:conditioned-interval}
+ -\frac{88680431829721}{10^{18}}
+ \le (\Z_Q)_{\rm bits}(\rho)
+ \le-\frac{88680431829720}{10^{18}}<0.
+\end{equation}
+The full-rank fully separable state
+$\rho'=(1-2^{-24})\rho+2^{-24}I_{32}/32$ also has $\Z_Q<0$.
+\end{theorem}
+\begin{proof}
+Normalization and separability follow from the displayed convex
+combination. Each $RQ$ marginal is block diagonal in the classical value
+of $R\subseteq\{A,B,C,D\}$, with rational two-by-two blocks
+\[
+ M_z=\sum_{x:x_R=z}\frac{p_x\,r_xr_x^T}{r_x^Tr_x}.
+\]
+For a block $M=\left(\begin{smallmatrix}a&b\\b&d\end{smallmatrix}\right)$,
+its eigenvalues are
+$\lambda_\pm=(a+d\pm\sqrt{(a-d)^2+4b^2})/2$.
+Summing $-\lambda\log\lambda$ over the blocks supplies every entropy
+in the coefficient list \eqref{eq:Z-entropy}, with $R$ replaced by $RQ$.
+
+The sign can be established by finite rational interval arithmetic. For a nonnegative rational $x$ and $s=10^{30}$,
+integer square root gives
+\[
+ z=\left\lfloor\sqrt{\left\lfloor s^2x\right\rfloor}\right\rfloor,
+ \qquad z/s\le\sqrt x\le(z+1)/s.
+\]
+The upper endpoint is replaced by the lower one when its square equals
+$x$. For a positive rational $y$, rescale by a power of two to $1\le u<2$.
+With $z=(u-1)/(u+1)\in[0,1/3)$,
+\begin{equation}\label{eq:log-certificate}
+ \log u=2\sum_{j=0}^{31}\frac{z^{2j+1}}{2j+1}+R,
+ \qquad
+ 0\le R\le\frac{2z^{65}}{65(1-z^2)}.
+\end{equation}
+The same series at $z=1/3$ bounds $\log2$. Rational interval arithmetic
+then bounds the eigenvalue entropies and the signed sum. Singular
+rank-one blocks use their exact zero eigenvalue and rational trace,
+so no logarithm of an interval containing zero is taken.
+The complete standard-library program
+\texttt{code/certify\_five\_qubit.py} implements these finite
+steps and obtains \eqref{eq:conditioned-interval}. The corresponding value in natural units is approximately
+$-6.146859129360937\times10^{-5}$.
+
+Write $T(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1$ for trace distance.
+For the noisy state, $T(\rho',\rho)\le\eta=2^{-24}$ and
+$\lambda_{\min}(\rho')\ge\eta/32=2^{-29}$. It remains fully separable.
+For $\Z_Q$, the absolute entropy coefficients sum to $22$, and their
+weighted log-dimensions, in bits, sum to $66$. The entropy continuity bound~\cite{Audenaert2007} gives
+\[
+ |(\Z_Q)_{\rm bits}(\rho')-(\Z_Q)_{\rm bits}(\rho)|
+ \le66\eta+22h_{2,\rm bits}(\eta)<627\eta.
+\]
+For the last strict bound use
+$h_{2,\rm bits}(\eta)\le24\eta+\eta/\log2$ and $\log2>2/3$.
+Together with \eqref{eq:conditioned-interval}, the resulting exact rational
+upper bound is less than $-5.1308\times10^{-5}$ bits.
+\end{proof}
+
+\subsection{An analytic pure-state family}
+Let $A,B$ be qubits, $C,D$ qutrits and $Q$ five dimensional. For $a>0$
+and $N_a=2a+68$, define
+\begin{equation}\label{eq:pure-conditioned-family}
+\begin{split}
+ \sqrt{N_a}\ket{\Phi_a}={}&
+ (\sqrt a\ket{0011}+3\ket{1102})\ket0_Q\\
+ &+(\sqrt a\ket{1122}+3\ket{0001})\ket1_Q\\
+ &+3(\ket{0100}+\ket{1000})\ket2_Q\\
+ &+(2\sqrt2\ket{0010}+2\ket{0120}-2\ket{1020})\ket3_Q\\
+ &+(2\sqrt2\ket{1120}+2\ket{0110}-2\ket{1010})\ket4_Q.
+\end{split}
+\end{equation}
+The squared amplitudes sum to $N_a$.
+
+\begin{proposition}[Analytic sign certificate]\label{prop:pure-conditioned}
+For every $a\ge2376$, $\Z_Q(\Phi_a)<0$. In particular,
+\begin{equation}\label{eq:pure-conditioned-bound}
+ (\Z_Q)_{\rm bits}(\Phi_{4096})<-\frac{43}{7612416}<0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a pure state on $ABCDQ$, complementarity expands the conditional
+functional as
+\begin{align*}
+ \Z_Q={}&-2S(BCD)-2S(ACD)-S(ABD)+3S(CD)+3S(BD)+3S(AD)\\
+ &+S(BC)+S(AC)-S(AB)-4S(D)-S(C).
+\end{align*}
+The nonzero spectra of the required marginals of \eqref{eq:pure-conditioned-family}
+are the following lists divided by $N_a$:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Marginal & Eigenvalue numerators\\\midrule
+$BCD,ACD$ & $4,4,9,9,9,9,12,12,a,a$\\
+$ABD$ & $8,8,16,18,a+9,a+9$\\
+$CD$ & $9,9,16,16,18,a,a$\\
+$BD,AD$ & $25,25,a+9,a+9$\\
+$BC,AC$ & $4,4,18,18,a+12,a+12$\\
+$AB$ & $16,18,a+17,a+17$\\
+$D$ & $50,a+9,a+9$\\
+$C$ & $36,a+16,a+16$\\\bottomrule
+\end{tabular}
+\end{center}
+These lists follow by direct partial traces of the twelve amplitudes.
+All relevant matrices are diagonal except for a block
+$\left(\begin{smallmatrix}17&1\\1&17\end{smallmatrix}\right)$ in $AB$
+and $ABD$, with eigenvalues $16,18$. The other prospective cross terms
+cancel because of the opposite signs. The program \texttt{code/certify\_pure\_family.py} verifies all eleven
+characteristic polynomials symbolically for $a>0$ and checks the
+finite-difference identity below.
+
+Put $f(x)=x\log_2x$ and
+$\Delta_u\Delta_v f(x)=f(x+u+v)-f(x+u)-f(x+v)+f(x)$.
+Substitution of the spectra, with cancellation of the $\log_2N_a$ terms,
+gives
+\begin{equation}\label{eq:pure-difference}
+ N_a(\Z_Q)_{\rm bits}=2\Delta_9\Delta_8f(a)+2\Delta_4^2f(a+8)+C_5,
+ \quad C_5=198+168\log_2 3-200\log_2 5.
+\end{equation}
+The integer inequality $2^{1783}3^{1512}<5^{1800}$, verified with exact
+integer arithmetic, implies $C_5<-1/9$ after taking base-two logarithms
+and dividing by nine. Since $f''(x)=1/(x\log2)$,
+\[
+ \Delta_u\Delta_v f(x)=\int_0^u\int_0^v\frac{ds\,dt}{(x+s+t)\log2}.
+\]
+Using $\log2>2/3$ bounds the two positive terms in
+\eqref{eq:pure-difference} strictly by $264/a$. Consequently
+$N_a(\Z_Q)_{\rm bits}<264/a-1/9$, which proves negativity for
+$a\ge2376$. For $a=4096$ and $N_a=8260$ this rational expression is
+exactly the upper bound in \eqref{eq:pure-conditioned-bound}.
+\end{proof}

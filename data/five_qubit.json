@@ -1,0 +1,69 @@
+{
+  "party_order": "ABCDQ",
+  "dimensions": [
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "weight_denominator": 28,
+  "rows": [
+    {
+      "bits": "0100",
+      "weight_numerator": 3,
+      "memory_vector": [
+        1,
+        32
+      ]
+    },
+    {
+      "bits": "0010",
+      "weight_numerator": 8,
+      "memory_vector": [
+        1,
+        0
+      ]
+    },
+    {
+      "bits": "0110",
+      "weight_numerator": 1,
+      "memory_vector": [
+        -3,
+        32
+      ]
+    },
+    {
+      "bits": "1110",
+      "weight_numerator": 1,
+      "memory_vector": [
+        0,
+        1
+      ]
+    },
+    {
+      "bits": "1101",
+      "weight_numerator": 9,
+      "memory_vector": [
+        1,
+        32
+      ]
+    },
+    {
+      "bits": "0111",
+      "weight_numerator": 1,
+      "memory_vector": [
+        1,
+        8
+      ]
+    },
+    {
+      "bits": "1111",
+      "weight_numerator": 5,
+      "memory_vector": [
+        0,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+\section{Independent classical coordinates and quantum memory}
+\label{sec:dephasing}
+
+The classical variables in a counterexample need not have a complicated
+joint distribution.  The construction below has independent classical
+coordinates and a four-dimensional quantum memory.
+
+Write $\ket\pm=(\ket0\pm\ket1)/\sqrt2$.  On four qubits in the order
+$A,B,C,D$, set
+\[
+ v_0=\ket{++++},\qquad v_1=\ket{+0+-},\qquad
+ v_2=\ket{-++-},\qquad v_3=\ket{-1--}.
+\]
+These vectors are orthogonal: their $A,C,D$ coordinates are distinct
+strings in the $X$ basis.  For a set $T\subseteq\{A,B,C,D\}$, let
+$\mathcal E_T$ dephase the qubits in $T$ in the computational basis.
+
+\begin{lemma}[A dephasing representation of conditional entropies]
+\label{lem:dephasing-profile}
+Let $\sigma$ be any state on the four qubits, let $\ket\Psi_{ABCDQ}$
+purify it, and measure $A,B,C,D$ in the computational basis, retaining
+$Q$.  The resulting classical--quantum state $\omega$ satisfies
+\[
+ S(X_T\mid Q)_\omega=S(\mathcal E_T\sigma)-S(\sigma)
+ \qquad(T\subseteq\{A,B,C,D\}).
+\]
+\end{lemma}
+\begin{proof}
+For an outcome $z$ on $T$, apply $\bra z_T$ to $\ket\Psi$.  The
+resulting unnormalized pure vector is on $T^cQ$.  Its two reduced
+operators, on $T^c$ and on $Q$, have the same nonzero eigenvalues.
+The first is the $z$ block of $\mathcal E_T\sigma$; the second is the
+$z$ block of $\omega_{X_TQ}$.  Thus their block-diagonal direct sums
+have the same nonzero spectrum.  Moreover $S(Q)_\omega=S(\sigma)$.
+Subtracting this entropy proves the identity.
+\end{proof}
+
+\begin{theorem}[A counterexample with independent classical coordinates]
+\label{thm:independent-coordinates}
+Define
+\[
+ \sigma=\frac{7\ket{v_0}\!\bra{v_0}
+                    +3\ket{v_1}\!\bra{v_1}
+                    +\ket{v_2}\!\bra{v_2}
+                    +5\ket{v_3}\!\bra{v_3}}{16}.
+\]
+The classical--quantum state obtained in
+Lemma~\ref{lem:dephasing-profile} has four classical bits and a
+four-dimensional memory.  Its classical bits are independent:
+$A,C,D$ are fair and $\Pr(B=0)=7/16$.  Nevertheless, in bits,
+\[
+ -\frac{12219}{10^6}<\Z_Q(\omega)<-\frac{12218}{10^6}<0.
+\]
+\end{theorem}
+\begin{proof}
+Use the purification
+$\ket\Psi=\sum_{j=0}^3\sqrt{w_j}\,v_j\ket j_Q$, where
+$(w_0,w_1,w_2,w_3)=(7,3,1,5)/16$.
+After measurement, the unnormalized memory vector for outcome $x$ is
+$\sum_j\sqrt{w_j}\langle x|v_j\rangle\ket j$.
+The computational diagonal of $\sigma$ is
+\[
+ \Pr(a,b,c,d)=\frac18\begin{cases}7/16,&b=0,\\9/16,&b=1.\end{cases}
+\]
+This proves the assertions about the dimensions and the classical law.
+
+Here is a finite exact procedure for the stated sign interval.
+Every entry of $256\sigma$ is an integer.  For every set $T$ occurring
+in $\Z$, split $256\mathcal E_T\sigma$ into blocks labelled by the
+computational value on $T$, and form their integer characteristic
+polynomials.  Isolate their nonzero roots in rational intervals of
+width at most $10^{-45}$, then divide the endpoints by $256$.
+For a positive rational argument, range reduction and the identity
+\[
+ \log u=2\sum_{j=0}^{79}\frac{z^{2j+1}}{2j+1}+R,
+ \quad z=\frac{u-1}{u+1},\quad
+ 0\le R\le\frac{2z^{161}}{161(1-z^2)},\quad 1\le u\le2,
+\]
+give rational upper and lower bounds on every logarithm, including
+$\log2$.  Interval multiplication bounds $-x\log_2x$ on each
+eigenvalue interval; zero eigenvalues contribute zero.
+Summing with the signed coefficients of $\Z$ gives the displayed
+rational enclosure.  The term $S(\sigma)$ cancels because those
+coefficients sum to zero.  The companion certificate includes the
+integer matrices, characteristic polynomials and isolating intervals.
+\end{proof}
+
+For any classical--quantum state, its profile
+$f(T)=S(X_T\mid Q)$ satisfies the classical Shannon inequalities:
+monotonicity follows from $S(X_i\mid X_TQ)\ge0$, and submodularity
+is strong subadditivity.  Theorem~\ref{thm:independent-coordinates}
+therefore gives such a profile outside the closed classical entropy cone.
+It also illustrates why a common quantum memory cannot be treated as
+an additional classical conditioning variable.
+
+\subsection{A family with no finite Ingleton correction}
+
+For an entropy profile $f$, write
+\[
+ \Delta(f)=I_f(A:B\mid C)+I_f(A:C\mid B)+I_f(B:C\mid A),
+\]
+and
+\[
+ \operatorname{Ing}(f)=I_f(A:B\mid C)+I_f(A:B\mid D)
+                         +I_f(C:D)-I_f(A:B).
+\]
+Thus $\Z(f)=\operatorname{Ing}(f)+\Delta(f)$.
+
+\begin{theorem}[No finite coefficient of the three-CMI defect]
+\label{thm:no-finite-ingleton-repair}
+For every real number $k$, there is a state of four classical bits
+and a four-dimensional quantum memory such that
+\[
+ \operatorname{Ing}\bigl(S(X_T\mid Q)\bigr)
+       +k\Delta\bigl(S(X_T\mid Q)\bigr)<0.
+\]
+The classical bits can be chosen independent.
+\end{theorem}
+\begin{proof}
+Use the same four vectors with weights $(a,b,c,b)$, where
+$a=1-2b-c$, $0<b<1/2$, and $0<c<1-2b$.
+Let $\eta(x)=-x\log_2x$, with $\eta(0)=0$, and use homogeneous
+entropy $S(M)=-\Tr M\log_2M$ for subnormalized positive matrices.
+Define
+\[
+ M(s,b)=\begin{pmatrix}b+s/2&s/2\\s/2&s/2\end{pmatrix},\qquad
+ C(s,b)=\eta(b+s/2)+\eta(s/2)-S(M(s,b)),
+\]
+and
+\[
+ J(c,b)=2\eta(b+c/2)-\eta(b)-\eta(b+c).
+\]
+The eigenvalues of $M(s,b)$ are
+$(s+b\pm\sqrt{s^2+b^2})/2$.
+
+For completeness, the needed pinched entropies can be evaluated with
+the following table.  Put
+$D(s,b)=\eta(b+s/2)+\eta(s/2)$ and
+$H_w=\eta(a)+2\eta(b)+\eta(c)$.
+\begin{center}
+\begin{tabular}{c|l}
+$T$ & $S(\mathcal E_T\sigma)$\\\hline
+$A,C$ & $1+\eta(a)+\eta(b)+S(M(c,b))$\\
+$B$ & $H_w+a+c$\\
+$AB,BC$ & $1+\eta(a)+a+\eta(b)+D(c,b)$\\
+$AC$ & $2+\eta(a)+\eta(b)+\eta(b+c)$\\
+$AD$ & $2+S(M(a+c,b))+\eta(b)$\\
+$BD$ & $1+D(a,b)+\eta(c)+c+\eta(b)$\\
+$CD$ & $2+S(M(a,b))+S(M(c,b))$\\
+$ABC$ & $2+\eta(a)+a+2\eta(b+c/2)$\\
+$ABD$ & $2+D(a+c,b)+\eta(b)$
+\end{tabular}
+\end{center}
+To obtain the table, dephasing a selected $X$-basis coordinate among
+$A,C,D$ contributes one bit and removes that coordinate from the
+classical label distinguishing the four components.  Group the
+remaining components by their other $X$-basis coordinates.  Each group
+leaves a two-by-two matrix on $B$; if $B\in T$, replace that matrix
+by its diagonal.  This gives every entry of the table directly.
+
+Substitution, with cancellation of $S(\sigma)=H_w$, gives
+\begin{align}
+ \Delta(f)&=2[C(c,b)-J(c,b)],\label{eq:dephasing-delta}\\
+ \Z(f)&=C(1-2b-c,b)-C(1-2b,b)+4C(c,b)-3J(c,b).
+ \label{eq:dephasing-zy}
+\end{align}
+For fixed $b>0$, expansion of the displayed eigenvalues yields
+\[
+ C(c,b)=\frac{c^2}{4b}\log_2\frac{2b}{c}
+                  +O(c^3\log(1/c)),\qquad
+ J(c,b)=\frac{c^2}{4b\ln2}+O(c^3).
+\]
+Consequently
+\[
+ \Delta(f)=O(c^2\log(1/c)),\qquad
+ \Z(f)=-c\,\partial_s C(1-2b,b)+O(c^2\log(1/c)).
+\]
+Take $b=1/10$.  Differentiating the eigenvalue formula gives
+\[
+ \partial_s C(4/5,1/10)
+ =\frac4{\sqrt{65}}\log_2\frac{9+\sqrt{65}}{9-\sqrt{65}}
+            -\frac12\log_2 5>0.
+\]
+Indeed $8<\sqrt{65}<81/10$, so the first term exceeds
+$(40/81)\log_2 17>160/81$, whereas
+$\tfrac12\log_2 5<5/4$.
+It follows that
+$\operatorname{Ing}(f)+k\Delta(f)=\Z(f)+(k-1)\Delta(f)$
+is negative for all sufficiently small positive $c$.
+Finally, the computational distribution is uniform on all four bits:
+the two basis-state components on $B$ have equal weight $b$, while
+the other components have the uniform diagonal.  Lemma~\ref{lem:dephasing-profile}
+completes the construction.
+\end{proof}
+
+\subsection{Commuting conditional expectations}
+
+The dephasing maps satisfy
+\[
+ \mathcal E_S\mathcal E_T=\mathcal E_{S\cup T},\qquad
+ \mathcal A_S\cap\mathcal A_T=\mathcal A_{S\cup T},\qquad
+ \mathcal A_T=\{X:[X,Z_i]=0\ \text{for every }i\in T\}.
+\]
+Each is a finite-group average, generated by
+$\mathcal E_i(X)=(X+Z_iXZ_i)/2$, and
+\[
+ D(\sigma\Vert\mathcal E_T\sigma)
+       =S(\mathcal E_T\sigma)-S(\sigma)=f(T).
+\]
+Here relative entropy uses base-two logarithms.  The identity follows
+because $\log\mathcal E_T\sigma$ belongs to the fixed-point algebra
+and $\mathcal E_T$ preserves the trace pairing with that algebra;
+singular cases follow by restriction to supports or continuity.
+Thus commuting expectations, their intersection rule and a finite-group
+origin do not force Zhang--Yeung for these state-dependent profiles.
+The algebras have centers and are not the complementary tensor-factor
+algebras of four disjoint quantum parties.
+
+\subsection{Uniform coordinates and constant-trace matrix inputs}
+
+There is a general conversion from a classical--quantum conditional
+profile to matrix entropy on independent coordinates.
+
+\begin{proposition}[Uniformization]
+\label{prop:uniformization}
+Let $\omega_{XQ}=\sum_{x\in\{0,1\}^m}\ket x\!\bra x\otimes R_x$
+be a classical--quantum state, where $R_x\ge0$ and
+$\sum_x\Tr R_x=1$.  For a uniform string $Y\in\{0,1\}^m$, define
+\[
+ F_y=\sum_x\ket{x\oplus y}\!\bra{x\oplus y}\otimes R_x.
+\]
+Every $F_y$ is a density matrix.  For
+$F_S=\mathbb E[F_Y\mid Y_S]$, define
+\[
+ \operatorname{Ent}(F_S)
+ =\mathbb E\Tr F_S\log_2F_S
+       -\Tr(\mathbb EF_Y)\log_2(\mathbb EF_Y).
+\]
+Then
+\[
+ \operatorname{Ent}(F_S)=|S|-S(X_S\mid Q)_\omega.
+\]
+For every balanced linear entropy functional $L$,
+$L(\operatorname{Ent}(F_S))=-L(S(X_S\mid Q))$.
+\end{proposition}
+\begin{proof}
+Averaging over $Y_{S^c}$ makes its output coordinates maximally mixed.
+Up to a permutation depending on $y_S$, the remaining state is
+$\omega_{X_SQ}$.  Hence
+\[
+ S(F_S)=|S^c|+S(X_SQ),\qquad
+ S(\mathbb EF_Y)=m+S(Q).
+\]
+Their difference proves the formula.  Balance gives
+$\sum_S c_S|S|=0$, which proves the final assertion, including its sign.
+\end{proof}

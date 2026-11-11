@@ -1,0 +1,65 @@
+{
+  "ZY_equals_Ingleton_plus_delta": true,
+  "alternative_convention_relabeling_verified": true,
+  "balanced_in_each_party": true,
+  "coefficient_sum_zero": true,
+  "complement_duality_involution": true,
+  "delta_coefficients": {
+    "A": -1,
+    "AB": 2,
+    "ABC": -3,
+    "AC": 2,
+    "B": -1,
+    "BC": 2,
+    "C": -1
+  },
+  "dual_entropy_coefficients": {
+    "AB": -1,
+    "ABD": -1,
+    "AC": 1,
+    "ACD": -2,
+    "AD": 3,
+    "BC": 1,
+    "BCD": -2,
+    "BD": 3,
+    "C": -1,
+    "CD": 3,
+    "D": -4
+  },
+  "endpoint_identity": "Z + t/2 = I(C:D|Q) + I(A:B|DQ) + 3*Delta/2",
+  "endpoint_identity_verified": true,
+  "entropy_coefficients": {
+    "A": -2,
+    "AB": 3,
+    "ABC": -4,
+    "ABD": -1,
+    "AC": 3,
+    "AD": 1,
+    "B": -2,
+    "BC": 3,
+    "BD": 1,
+    "C": -1,
+    "CD": -1
+  },
+  "ingleton_coefficients": {
+    "A": -1,
+    "AB": 1,
+    "ABC": -1,
+    "ABD": -1,
+    "AC": 1,
+    "AD": 1,
+    "B": -1,
+    "BC": 1,
+    "BD": 1,
+    "CD": -1
+  },
+  "purification_equals_balanced_duality": true,
+  "remainder_coefficients": {
+    "": -1,
+    "ABD": -1,
+    "AD": 1,
+    "BD": 1,
+    "C": 1,
+    "CD": -1
+  }
+}

@@ -1,0 +1,51 @@
+\section{Quantum conditioning of the Zhang--Yeung functional}
+\label{sec:notation}
+All systems are finite dimensional. Entropies are in bits unless a formula
+explicitly uses natural logarithms. Write $S(\rho)=-\Tr\rho\log_2\rho$,
+$S(X\mid Q)=S(XQ)-S(Q)$, and
+\[
+ I(X:Y\mid Q)=S(XQ)+S(YQ)-S(Q)-S(XYQ).
+\]
+For a set function $h$ with $h(\varnothing)=0$, define
+\begin{equation}\label{eq:Z-entropy}
+\begin{split}
+ \Z(h)={}&3h(AB)+3h(AC)+3h(BC)+h(AD)+h(BD)-h(CD)\\
+ &-4h(ABC)-h(ABD)-2h(A)-2h(B)-h(C).
+\end{split}
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:ZY}
+\begin{split}
+ \Z={}&2I(A:B\mid C)+I(A:C\mid B)+I(B:C\mid A)\\
+ &+I(A:B\mid D)+I(C:D)-I(A:B).
+\end{split}
+\end{equation}
+The classical Zhang--Yeung theorem asserts $\Z(H)\ge0$ for the Shannon
+entropy function of any four jointly distributed finite random variables
+\cite{ZY1998}. The coefficient of each individual party sums to zero
+over the subsets containing it: $\Z$ is \emph{balanced}. Its coefficients
+also have total sum zero, and absolute sum $22$.
+
+For a state on $ABCDQ$, set
+\begin{equation}\label{eq:conditioned-target}
+ h_Q(X)=S(X\mid Q),\qquad \Z_Q(\rho)=\Z(h_Q).
+\end{equation}
+Thus every conditioning system in \eqref{eq:ZY} acquires the additional
+register $Q$. This is \emph{conditioning on a common memory}; no conditional
+independence hypotheses are imposed. If all five registers are classical,
+the inequality follows by applying classical Zhang--Yeung separately at
+each value of $Q$ and averaging. The results below show that a quantum
+memory changes the conclusion, even when $A,B,C,D$ remain classical.
+
+We also use the Ingleton functional and its three-CMI defect:
+\begin{align}
+ \operatorname{Ing}_Q={}&I(A:B\mid CQ)+I(A:B\mid DQ)+I(C:D\mid Q)-I(A:B\mid Q),\label{eq:Ing}\\
+ \Delta_Q={}&I(A:B\mid CQ)+I(A:C\mid BQ)+I(B:C\mid AQ),\label{eq:Delta}
+\end{align}
+so that $\Z_Q=\operatorname{Ing}_Q+\Delta_Q$.
+Every term of $\Delta_Q$ is nonnegative by strong subadditivity.
+
+The counterexamples concern \eqref{eq:conditioned-target}. They do not
+identify $h_Q$ with the entropy function of four disjoint tensor factors:
+the same memory occurs in every term. Consequently they do not establish
+a violation of the unconditioned four-party quantum Zhang--Yeung inequality.

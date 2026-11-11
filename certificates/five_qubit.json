@@ -1,0 +1,38 @@
+{
+  "arithmetic": "integer and rational interval arithmetic",
+  "conditional_ZY_bits_display": -8.868043182972076e-05,
+  "conditional_ZY_bits_interval": [
+    "-88680431829721/1000000000000000000",
+    "-2217010795743/25000000000000000"
+  ],
+  "conditional_ZY_nats_interval": [
+    "-6146859129361/100000000000000000",
+    "-61468591293609/1000000000000000000"
+  ],
+  "dimensions": [
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "entropy_coefficients": {
+    "A": -2,
+    "AB": 3,
+    "ABC": -4,
+    "ABD": -1,
+    "AC": 3,
+    "AD": 1,
+    "B": -2,
+    "BC": 3,
+    "BD": 1,
+    "C": -1,
+    "CD": -1
+  },
+  "full_rank_conditional_ZY_bits_upper_bound": "-1026166391111/20000000000000000",
+  "full_rank_minimum_eigenvalue_lower_bound": "1/536870912",
+  "full_rank_noise_fraction": "1/16777216",
+  "log_series_terms": 32,
+  "party_order": "ABCDQ",
+  "radical_decimal_places": 30
+}

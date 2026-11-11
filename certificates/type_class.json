@@ -1,0 +1,42 @@
+{
+  "conditional_ZY_bits_display": "-21.304331061228137970307240899693655710634075204092779532919325436396416740804161",
+  "count_multiplier": 500,
+  "denominator_bit_length": 216467,
+  "denominator_sha256_big_endian": "fcfedc28fb007341aa4406219e2b8b2700a1e4a450fce03a77cdd806127d1d49",
+  "dual_entropy_coefficients": {
+    "AB": -1,
+    "ABD": -1,
+    "AC": 1,
+    "ACD": -2,
+    "AD": 3,
+    "BC": 1,
+    "BCD": -2,
+    "BD": 3,
+    "C": -1,
+    "CD": 3,
+    "D": -4
+  },
+  "exact_integer_comparison": "numerator > denominator",
+  "factorial_coefficients": {
+    "500": -5,
+    "2500": -12,
+    "3000": -4,
+    "3500": 9,
+    "5000": 6,
+    "5500": 3,
+    "9000": -4,
+    "38000": -2,
+    "40500": 2,
+    "330500": -1,
+    "333000": 2,
+    "335500": -1,
+    "584500": -1,
+    "623000": 2,
+    "664000": -1
+  },
+  "number_of_nonzero_prime_exponents": 22257,
+  "numerator_bit_length": 216489,
+  "numerator_sha256_big_endian": "023818c93e287962e3ff68a1a3392b993cb2381ed6cbbebb7674bbbfbb966791",
+  "party_order": "ABCDQ",
+  "type_length": 999500
+}

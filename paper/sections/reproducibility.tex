@@ -1,0 +1,63 @@
+\section{Exact certificates and reproducibility}
+\label{sec:reproducibility}
+
+The companion repository contains the state data, the programs used in
+the finite sign arguments, and their machine-readable certificates.
+All files use the convention in Section~\ref{sec:notation}. Entropy
+values are in bits unless a quantity is explicitly labelled in natural
+logarithm units. The finite certificates have the following roles.
+
+\begin{description}
+\item[Algebraic identities.]
+\texttt{check\_identities.py} expands the balanced duality identity,
+the complement functional, $\Z=\operatorname{Ing}+\Delta$, and the
+decomposition at the threshold $\beta=9/2$.
+\item[Classical dual witness.]
+\texttt{certify\_classical\_dual.py} reconstructs all ten-atom
+marginal counts and the prime-power ratio in
+Theorem~\ref{thm:classical-dual}. Its sign is an integer comparison.
+\item[Flat spectra.]
+\texttt{certify\_type\_class.py} evaluates the factorial ratio at
+type multiplier $500$ by prime valuations and compares its reduced
+numerator and denominator exactly.
+\item[Five qubits.]
+\texttt{certify\_five\_qubit.py} uses rational square-root and
+logarithm bounds for the seven-atom state. It also checks the rational
+continuity bound for its full-rank perturbation.
+\item[Pure family.]
+\texttt{certify\_pure\_family.py} computes all eleven marginal
+characteristic polynomials symbolically for $a>0$, verifies the
+finite-difference identity, and checks the integer inequality used in
+the analytic sign proof.
+\item[Independent classical bits.]
+\texttt{certify\_dephasing.py} constructs the integer dephased
+matrices, isolates the roots of their characteristic polynomials in
+exact rational intervals, and encloses their entropies with rational
+logarithm bounds.
+\item[The sharp endpoint.]
+\texttt{certify\_sharp\_threshold.py} checks normalization and
+strict positivity of all sixteen rational blocks in the displayed
+$\beta=449/100$ example. It uses 220-digit directed interval arithmetic
+for the eigenvalue entropies, with outward enlargement of correctly
+rounded logarithms and square roots.
+\end{description}
+
+Python~3 and SymPy~1.14.0 suffice to run the programs. From the repository
+root, execute
+\begin{verbatim}
+python3 -m pip install -r requirements.txt
+python3 code/run_all.py
+\end{verbatim}
+The second command regenerates the seven JSON certificates and the
+validation record in \texttt{certificates/validation.json}.
+Each individual program also
+accepts \texttt{--output PATH}, or \texttt{--output -} for standard output.
+The programs resolve their input paths from their own location and can
+therefore also be invoked from another working directory.
+
+The parameter-uniform results are proved analytically in the preceding
+sections: the finite certificates supply exact instances and algebraic
+checks, while the asymptotic estimates establish the full range of
+parameters. The manuscript can be rebuilt with \texttt{make paper};
+this requires a LaTeX installation with \texttt{latexmk} and
+\texttt{pdflatex}.

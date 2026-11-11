@@ -1,0 +1,40 @@
+{
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "certificate": "identities.json",
+      "passed": true,
+      "program": "check_identities.py"
+    },
+    {
+      "certificate": "classical_dual.json",
+      "passed": true,
+      "program": "certify_classical_dual.py"
+    },
+    {
+      "certificate": "type_class.json",
+      "passed": true,
+      "program": "certify_type_class.py"
+    },
+    {
+      "certificate": "five_qubit.json",
+      "passed": true,
+      "program": "certify_five_qubit.py"
+    },
+    {
+      "certificate": "pure_family.json",
+      "passed": true,
+      "program": "certify_pure_family.py"
+    },
+    {
+      "certificate": "dephasing.json",
+      "passed": true,
+      "program": "certify_dephasing.py"
+    },
+    {
+      "certificate": "sharp_threshold.json",
+      "passed": true,
+      "program": "certify_sharp_threshold.py"
+    }
+  ]
+}

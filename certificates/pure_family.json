@@ -1,0 +1,149 @@
+{
+  "analytic_negativity_domain": "a >= 2376",
+  "dimensions": [
+    2,
+    2,
+    3,
+    3,
+    5
+  ],
+  "example_parameter": 4096,
+  "finite_difference_identity_verified": true,
+  "integer_sign_comparison": "2**1783 * 3**1512 < 5**1800",
+  "integer_sign_comparison_verified": true,
+  "normalization": "2*a + 68",
+  "parameter_domain_for_spectra": "a > 0",
+  "party_order": "ABCDQ",
+  "spectrum_checks": {
+    "AB": {
+      "dimension": 4,
+      "eigenvalue_numerators": [
+        "16",
+        "18",
+        "a + 17",
+        "a + 17"
+      ],
+      "symbolic_characteristic_polynomial_verified": true
+    },
+    "ABD": {
+      "dimension": 12,
+      "eigenvalue_numerators": [
+        "8",
+        "8",
+        "16",
+        "18",
+        "a + 9",
+        "a + 9"
+      ],
+      "symbolic_characteristic_polynomial_verified": true
+    },
+    "AC": {
+      "dimension": 6,
+      "eigenvalue_numerators": [
+        "4",
+        "4",
+        "18",
+        "18",
+        "a + 12",
+        "a + 12"
+      ],
+      "symbolic_characteristic_polynomial_verified": true
+    },
+    "ACD": {
+      "dimension": 18,
+      "eigenvalue_numerators": [
+        "4",
+        "4",
+        "9",
+        "9",
+        "9",
+        "9",
+        "12",
+        "12",
+        "a",
+        "a"
+      ],
+      "symbolic_characteristic_polynomial_verified": true
+    },
+    "AD": {
+      "dimension": 6,
+      "eigenvalue_numerators": [
+        "25",
+        "25",
+        "a + 9",
+        "a + 9"
+      ],
+      "symbolic_characteristic_polynomial_verified": true
+    },
+    "BC": {
+      "dimension": 6,
+      "eigenvalue_numerators": [
+        "4",
+        "4",
+        "18",
+        "18",
+        "a + 12",
+        "a + 12"
+      ],
+      "symbolic_characteristic_polynomial_verified": true
+    },
+    "BCD": {
+      "dimension": 18,
+      "eigenvalue_numerators": [
+        "4",
+        "4",
+        "9",
+        "9",
+        "9",
+        "9",
+        "12",
+        "12",
+        "a",
+        "a"
+      ],
+      "symbolic_characteristic_polynomial_verified": true
+    },
+    "BD": {
+      "dimension": 6,
+      "eigenvalue_numerators": [
+        "25",
+        "25",
+        "a + 9",
+        "a + 9"
+      ],
+      "symbolic_characteristic_polynomial_verified": true
+    },
+    "C": {
+      "dimension": 3,
+      "eigenvalue_numerators": [
+        "36",
+        "a + 16",
+        "a + 16"
+      ],
+      "symbolic_characteristic_polynomial_verified": true
+    },
+    "CD": {
+      "dimension": 9,
+      "eigenvalue_numerators": [
+        "9",
+        "9",
+        "16",
+        "16",
+        "18",
+        "a",
+        "a"
+      ],
+      "symbolic_characteristic_polynomial_verified": true
+    },
+    "D": {
+      "dimension": 3,
+      "eigenvalue_numerators": [
+        "50",
+        "a + 9",
+        "a + 9"
+      ],
+      "symbolic_characteristic_polynomial_verified": true
+    }
+  },
+  "strict_conditional_ZY_bits_upper_bound": "-43/7612416"
+}

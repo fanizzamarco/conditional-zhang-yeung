@@ -1,0 +1,132 @@
+\section{A classical dual witness and its purifications}
+\label{sec:classical-witness}
+The following ten-atom distribution gives a direct exact realization of
+the duality mechanism. The probabilities are the displayed counts divided
+by $1999$; the column order is $A,B,C,D$ throughout.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule $A$&$B$&$C$&$D$&Count\\\midrule
+1&0&0&1&5\\
+2&0&0&1&1\\
+2&1&0&1&5\\
+2&0&0&2&660\\
+0&2&1&0&1169\\
+1&2&1&0&76\\
+0&0&1&1&1\\
+1&1&1&1&5\\
+2&2&1&1&1\\
+0&1&1&3&76\\\bottomrule
+\end{tabular}
+\end{center}
+Let $p_x$ denote this law and define its canonical purification
+\begin{equation}\label{eq:ten-atom-pure}
+ \ket{\Psi}_{ABCDQ}=\sum_{x:\,p_x>0}\sqrt{p_x}\ket{x}_{ABCD}\ket{x}_Q.
+\end{equation}
+The local dimensions are $(3,3,2,4,10)$.
+
+\begin{theorem}\label{thm:classical-dual}
+The state \eqref{eq:ten-atom-pure} satisfies
+\[
+ \Z_Q(\Psi)=-0.0000615583786863325105294769\ldots<0.
+\]
+Its sign follows from an exact comparison of two integers.
+\end{theorem}
+\begin{proof}
+By purity, $S(XQ)=H(X^c)$, where complements are in $N=ABCD$.
+Since the coefficients in \eqref{eq:Z-entropy} sum to zero,
+\begin{equation}\label{eq:dual-Z-expansion}
+\begin{split}
+ \Z_Q={}&3H(CD)+3H(BD)+3H(AD)+H(BC)+H(AC)-H(AB)\\
+ &-4H(D)-H(C)-2H(BCD)-2H(ACD)-H(ABD).
+\end{split}
+\end{equation}
+For integer marginal counts $n_{X,y}$, each entropy equals
+$\log_2 1999-(1/1999)\sum_y n_{X,y}\log_2 n_{X,y}$.
+Write $c_X^*$ for the coefficients in \eqref{eq:dual-Z-expansion}.
+The constant terms cancel and
+\[
+ \Z_Q=-\frac1{1999}\log_2 R,\qquad
+ R=\prod_{X,y}n_{X,y}^{c_X^* n_{X,y}}
+ =\frac{3^{3144}7^{1386}37^{1332}89^{2492}}
+ {2^{1828}11^{638}19^{152}61^{671}83^{1328}167^{1169}661^{661}}.
+\]
+Exact integer multiplication gives a numerator strictly greater than the
+denominator; both have $31\,951$ binary digits. The program
+\texttt{code/certify\_classical\_dual.py} computes all marginal counts,
+reconstructs the prime exponents, and performs this comparison.
+\end{proof}
+
+The Fourier construction in the preceding section also turns this law
+into a counterexample with four independent uniform classical registers
+and a quantum memory. Thus the dual witness has both a pure-state
+realization and a realization in which the observed classical joint law
+is a product distribution.
+
+\subsection{An exact type class with flat marginal spectra}
+Multiply every count in the table by $500$ and let $\Omega$ be the type
+class of sequences of length $n=999500$ with those joint counts. Equip
+$\Omega$ with the uniform law; each party retains its coordinate string.
+Every marginal is uniform on its projected type class, because the number
+of completions of a marginal sequence depends only on its type. If
+$m_{X,y}$ is the marginal count in the original table, then
+\begin{equation}\label{eq:type-entropy}
+ H(X)=\log_2(n!)-\sum_y\log_2((500m_{X,y})!).
+\end{equation}
+Substitute \eqref{eq:type-entropy} into \eqref{eq:dual-Z-expansion}.
+The $\log_2(n!)$ terms cancel, giving $\Z_Q=-\log_2 R_{\rm type}$ with
+\[
+ R_{\rm type}=\prod_{X,y}\bigl((500m_{X,y})!\bigr)^{c_X^*}.
+\]
+Legendre's formula $v_p(k!)=\sum_{j\ge1}\lfloor k/p^j\rfloor$ reduces
+this rational number to integer prime powers. The exact comparison in
+\texttt{code/certify\_type\_class.py} gives
+\[
+ R_{\rm type}>1,\qquad
+ \Z_Q=-21.3043310612281379703\ldots\ \text{bits}.
+\]
+The reduced numerator and denominator have respectively $216\,489$ and
+$216\,467$ binary digits. Canonically purifying the uniform law on
+$\Omega$ gives a pure state for which every marginal spectrum is flat:
+subsets not containing $Q$ are uniform classical marginals, and all other
+subsets have the same nonzero spectra as their complements.
+
+\subsection{A multiplicity-one invariant realization}
+The flat example also has a finite-group realization with irreducible
+local representations and a one-dimensional invariant space. We give
+the construction, since multiplicity one alone could otherwise appear to
+exclude the conditional obstruction.
+
+Let a finite group $G$ act transitively on a finite set $\Omega$ and on
+the coordinate images $X_i$, with equivariant maps $x_i:\Omega\to X_i$.
+Assume the combined coordinate map is injective, as it is for a type
+class. Put
+\[
+ V_i=\C[X_i],\quad V_Q=\C[\Omega],\quad
+ \ket\psi=|\Omega|^{-1/2}\sum_{\omega\in\Omega}
+ \ket{x_1(\omega),\ldots,x_4(\omega)}\ket\omega_Q.
+\]
+Let $D=(\mathbb Z/2\mathbb Z)^{\bigsqcup_i X_i}$ and
+$K=D\rtimes G$. A phase coordinate $z_{i,x}$ acts on $V_i$ by
+$\ket x\mapsto(-1)^{z_{i,x}}\ket x$, and on $V_Q$ by
+\[
+ \ket\omega\longmapsto
+ (-1)^{\sum_i z_{i,x_i(\omega)}}\ket\omega.
+\]
+These diagonal actions and the permutation actions of $G$ define unitary
+representations of $K$.
+
+Each local representation is irreducible: its basis vectors have distinct
+$D$ characters, so any commuting operator is diagonal, and transitivity
+of $G$ makes that diagonal scalar. For $V_Q$, distinct characters follow
+from injectivity of the combined coordinate map. In the full tensor
+product, $D$ invariance forces every physical coordinate to match the
+environment label. The matching vectors form one transitive $G$ orbit.
+Therefore
+\[
+ \dim\left(V_1\otimes V_2\otimes V_3\otimes V_4\otimes V_Q\right)^K=1.
+\]
+The unique normalized invariant vector is $\ket\psi$.
+For the type class, use $G=S_n$ acting by simultaneous coordinate
+permutations. This proves that the conditional violation persists with
+flat marginal spectra and invariant multiplicity one. The group and
+local dimensions are finite; no bound on their size is needed.

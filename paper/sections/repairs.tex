@@ -1,0 +1,217 @@
+\section{The sharp threshold for a weakened conditional family}
+\label{sec:sharp-repair}
+
+Define the conditional total correlation of $A,B,C$ and the sum of
+their pair mutual informations by
+\begin{align*}
+ t_Q&=S(A\mid Q)+S(B\mid Q)+S(C\mid Q)-S(ABC\mid Q),\\
+ s_Q&=I(A:B\mid Q)+I(A:C\mid Q)+I(B:C\mid Q),\\
+ R_Q&=I(C:D\mid Q)+I(A:B\mid DQ),\\
+ \Delta_Q&=I(A:B\mid CQ)+I(A:C\mid BQ)+I(B:C\mid AQ).
+\end{align*}
+Entropy expansion gives $\Delta_Q=3t_Q-2s_Q$ and
+\[
+ F_{\beta,Q}:=\Z_Q+(\beta-4)t_Q
+       =R_Q+\beta t_Q-3s_Q
+       =R_Q+(\beta-9/2)t_Q+\frac32\Delta_Q.
+\]
+
+\begin{theorem}[Sharp conditional threshold]
+\label{thm:sharp-conditional-threshold}
+The inequality $F_{\beta,Q}\ge0$ holds for all finite-dimensional
+quantum states if and only if $\beta\ge9/2$.
+For every $\beta<9/2$, it fails for a full-rank state of four
+classical bits and a quantum bit.  The counterexample can be chosen
+with rational matrix entries.
+\end{theorem}
+\begin{proof}
+The sufficient direction follows from strong subadditivity:
+$R_Q,\Delta_Q\ge0$ and
+$t_Q=I(A:B\mid Q)+I(AB:C\mid Q)\ge0$.
+
+For the converse, let $0<q<1/4$ and $0<\delta<1$, and set
+\[
+ p_e(x)=\begin{cases}1-q,&x=e,\\q,&x\ne e,\end{cases}\qquad
+ P_e(a,b,c)=p_e(a)p_e(b)p_e(c),\qquad
+ U_e(a,b)=p_e(a)p_e(b),
+\]
+\[
+ r_e(d)=\frac{1+(-1)^{d+e}\delta}{2},\qquad
+ w_{abcd}=\frac{P_0(a,b,c)+P_1(a,b,c)}2
+              +\frac{(-1)^d[U_0(a,b)-U_1(a,b)]}{4\delta}.
+\]
+Consider the block-diagonal classical--quantum state
+\begin{equation}
+ \rho_\epsilon=
+ \sum_{a,b,c,d=0}^1\ket{abcd}\!\bra{abcd}\otimes
+ \begin{pmatrix}
+ \tfrac12r_0(d)P_0(a,b,c)&\epsilon w_{abcd}\\
+ \epsilon w_{abcd}&\tfrac12r_1(d)P_1(a,b,c)
+ \end{pmatrix}.
+ \label{eq:faithful-conditional-family}
+\end{equation}
+Its trace is one.  At $\epsilon=0$, conditioning on the classical
+value $e$ makes all four bits independent; consequently
+$t_Q=R_Q=\Delta_Q=0$.  Every diagonal entry is positive, so the
+state remains positive definite for sufficiently small $|\epsilon|$.
+
+We compute the quadratic entropy coefficients and then give a uniform
+remainder bound.  To simplify differentiation, put
+$\widehat S=(\ln2)S$, and use hats for the corresponding
+natural-logarithm information quantities.  If a positive diagonal
+two-by-two block $\operatorname{diag}(u,v)$ has off-diagonal
+perturbation $\epsilon z$, the coefficient of $\epsilon^2$ in its
+homogeneous natural-logarithm entropy is
+\begin{equation}
+ -\ell(u,v)|z|^2,\qquad
+ \ell(u,v)=\frac{\ln u-\ln v}{u-v},\qquad\ell(u,u)=1/u.
+ \label{eq:entropy-quadratic}
+\end{equation}
+This follows either by differentiating its two eigenvalues or from
+the integral formula for the derivative of the matrix logarithm.
+
+Put $x=1-2q$, $r=q(1-q)$ and $L=\ln((1-q)/q)$.
+After summing out $D$, the off-diagonal perturbation on $ABCQ$ is
+$P_0+P_1$.  A marginal on any $j$ of $A,B,C$ has entropy coefficient
+$-u_j$, where
+\begin{align*}
+ u_0&=8,&u_1&=\frac{4L}{x},\\
+ u_2&=\frac{8L(1-2r)^2}{x}+16r,&
+ u_3&=\frac{12L(1-5r+8r^2)}{x(1-r)}.
+\end{align*}
+For a direct verification, the diagonal entries for a $j$-bit
+string $y$ are $P_{0,j}(y)/2,P_{1,j}(y)/2$, and its perturbation
+is $P_{0,j}(y)+P_{1,j}(y)$.  Substitution into
+\eqref{eq:entropy-quadratic}, followed by grouping $y$ by its
+Hamming weight, gives these four formulas.
+The coefficients $T,D_0$ of $\epsilon^2$ in
+$\widehat t_Q,\widehat\Delta_Q$ are therefore
+\begin{align}
+ T&=u_3-3u_1+2u_0
+      =16-\frac{48r(1-2r)L}{x(1-r)},\label{eq:repair-T}\\
+ D_0&=3(u_3+u_1-2u_2)
+      =\frac{48r(1-2r+4r^2)L}{x(1-r)}-96r.
+ \label{eq:repair-D}
+\end{align}
+In particular, $T=16+O(q\ln(1/q))$ and
+$D_0=O(q\ln(1/q))$ as $q\downarrow0$.
+
+The coefficient of $\epsilon^2$ in $I(A:B\mid DQ)$ is zero.
+Indeed its $d,a,b$ marginal perturbation is
+\[
+ w_{dab}=\frac{2(-1)^d}{\delta}
+       \left[\tfrac12r_0(d)U_0(a,b)-\tfrac12r_1(d)U_1(a,b)\right].
+\]
+For each fixed $d$, this is the tangent vector of a unitary rotation
+on $Q$ applied to the unperturbed diagonal block.  Such a rotation,
+controlled by $D$, leaves $I(A:B\mid DQ)$ zero.  This conditional
+mutual information is differentiable and attains its minimum zero
+at a full-rank state; hence its first derivative vanishes in every
+trace-preserving direction.  Differentiating along the rotation
+curve then shows that its Hessian on the displayed tangent is zero.
+The affine perturbation has the same quadratic coefficient.
+
+For the remaining term $I(C:D\mid Q)$, the off-diagonal marginal
+entries are $w_{cd}=1/2$, $w_c=w_d=1$, and $w_\varnothing=2$.
+With $M=\ln((1+\delta)/(1-\delta))$, formula
+\eqref{eq:entropy-quadratic} gives its quadratic coefficient
+\begin{equation}
+ R_0=\frac{4(xL-\delta M)}{x^2-\delta^2}
+                   -\frac{4L}{x}-\frac{4M}{\delta}+8.
+ \label{eq:repair-R}
+\end{equation}
+For $\delta\to0$ and $q$ sufficiently small,
+\[
+ R_0=4\delta^2\left(\frac L{x^3}-\frac23-\frac2{x^2}\right)
+                         +O(\delta^4(1+L)).
+\]
+
+Choose now
+\begin{equation}
+ \delta=q,\qquad\epsilon=q^8.
+ \label{eq:repair-one-parameter}
+\end{equation}
+All entries in \eqref{eq:faithful-conditional-family} are rational
+when $q$ is rational.  Each unperturbed diagonal entry is at least
+$m_0=3q^3/16$, and $|w_{abcd}|\le1/(2q)$ for $q\le1/4$.
+Thus the perturbation in a block has norm at most $q^7/2\le m_0/2$.
+Every state on the segment from $\rho_{-\epsilon}$ to
+$\rho_\epsilon$ is positive definite.  The same reasoning applies
+to every marginal block: both the lower bound on its diagonal
+entries and the upper bound on its perturbation add over the
+classical labels that are traced out.  A common lower eigenvalue
+bound is $m=3q^3/32$.
+
+Here is an explicit control of the entropy remainder.  If
+$A(u)=A_0+uV\ge mI$ and
+$h(u)=-\Tr A(u)\ln A(u)$, differentiation of the resolvent formula
+gives
+\[
+ h''''(u)=-6\int_0^\infty
+       \Tr(VR_sVR_sVR_sVR_s)\,ds,\qquad
+ R_s=(A(u)+sI)^{-1}.
+\]
+The integrand is the trace of the fourth power of the Hermitian
+matrix $R_s^{1/2}VR_s^{1/2}$.  If the matrix dimension is $d$, then
+\[
+ |h''''(u)|\le6d\|V\|^4\int_0^\infty(m+s)^{-4}\,ds
+                 =\frac{2d\|V\|^4}{m^3}.
+\]
+For all the marginals here, $d\le32$ and
+$\|V\|\le16\max|w_{abcd}|\le8/q$; consequently this bound is
+$O(q^{-13})$, uniformly along the segment.
+Conjugation by $Z_Q$ sends $u$ to $-u$, so every entropy is even
+in $u$.  Taylor's theorem therefore bounds the remainder after its
+quadratic term by $O(\epsilon^4q^{-13})=O(q^{19})$.
+
+Equations \eqref{eq:repair-T}--\eqref{eq:repair-R} now imply
+\begin{equation}
+ F_{\beta,Q}(\rho(q))
+  =\frac{16(\beta-9/2)}{\ln2}\,q^{16}
+                     +O_\beta(q^{17}\ln(1/q)).
+ \label{eq:sharp-repair-asymptotic}
+\end{equation}
+For each fixed $\beta<9/2$ this is negative for sufficiently small
+positive rational $q$.  The state is full rank and classical on
+$A,B,C,D$, which completes the proof.
+\end{proof}
+
+\begin{corollary}[No fixed robust common-part correction]
+\label{cor:no-fixed-common-part}
+For every $c>0$ and every finite real $K$, the inequality
+\[
+ R_Q+K\Delta_Q\ge c\,t_Q
+\]
+fails for a full-rank state of four classical bits and a quantum bit.
+\end{corollary}
+\begin{proof}
+For the family in \eqref{eq:faithful-conditional-family} and
+\eqref{eq:repair-one-parameter}, the proof gives
+\[
+ q^{-16}t_Q\longrightarrow\frac{16}{\ln2},\qquad
+ \frac{R_Q}{t_Q}\longrightarrow0,\qquad
+ \frac{\Delta_Q}{t_Q}\longrightarrow0.
+\]
+Divide the proposed inequality by $t_Q>0$ and take $q\downarrow0$.
+\end{proof}
+
+For a finite numerical instance of the sharp-threshold construction,
+take $q=\delta=1/100000$, $\epsilon=10^{-40}$ and
+$\beta=449/100$.  Exact rational block arithmetic and outward
+interval evaluation give, in natural logarithm units,
+\[
+ -1.530954209282\times10^{-81}
+ <(\ln2)F_{449/100,Q}
+ <-1.530954209280\times10^{-81}<0.
+\]
+The asymptotic proof establishes the full parameter range; this finite
+instance provides a directly evaluable state near the endpoint.
+
+\begin{remark}
+The threshold concerns a common quantum conditioning register.
+Purifying a mixed $ABCDQ$ state adds another register, so complementing
+the conditioned entropies does not produce the entropy profile of four
+disjoint parties.  Likewise, absorbing $Q$ into one party changes the
+linear functional.  These operations require their explicit entropy
+identities rather than an identification of the two problems.
+\end{remark}
