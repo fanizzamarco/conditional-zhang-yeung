@@ -2,6 +2,8 @@
 
 A compact manuscript on an entropy inequality that holds for every classical distribution and fails for fully separable states of five qubits.
 
+The example refutes the Cadney–Linden–Winter conjecture that all balanced classical entropy inequalities hold for von Neumann entropy, even when restricted to fully separable states. It also answers negatively Winter's later proposal that the classical and fully separable entropy cones coincide. The paper relates this explicit five-qubit construction to the larger counterexample implied by Kaced's earlier classical duality theorem.
+
 Read the [paper](paper/conditional_zhang_yeung.pdf) or the [LaTeX source](paper/main.tex).
 
 ## The manuscript
