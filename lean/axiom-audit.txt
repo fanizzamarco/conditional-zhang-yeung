@@ -1,0 +1,42 @@
+'ConditionalZhangYeung.SixBranch.probabilities_sum_to_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalZhangYeung.SixBranch.probabilities_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalZhangYeung.SixBranch.variance_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalZhangYeung.SixBranch.signed_variance_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalZhangYeung.SixBranch.A_independent_C_given_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalZhangYeung.SixBranch.C_independent_D_given_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalZhangYeung.SixBranch.entropy_coefficients_sum_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConditionalZhangYeung.SixBranch.entropy_coefficients_balanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConditionalZY.zy_cmi_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalZY.zy_sub_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalZY.zy_add_modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalZY.purification_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalZY.negative_of_log_remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalZY.exists_negative_interval_of_log_remainder_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConditionalZhangYeung.QuantumState.witness_fully_separable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalZhangYeung.QuantumState.subsetMarginal_eq_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConditionalZhangYeung.QubitSpectrum.hEntropy_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalZhangYeung.QuantumState.marginalBlock_sqrt_hEntropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConditionalZhangYeung.Baseline.entropy_baseline_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalZhangYeung.WitnessLimit.exists_fully_separable_five_qubit_violation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConditionalZhangYeung.WitnessLimit.quantumZY_logarithmic_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ConditionalZhangYeung.WitnessLimit.actual_quantum_counterexample_epsilon_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ConditionalZhangYeung.WitnessLimit.exists_fully_separable_five_qubit_violation :
+  ∃ ε > 0,
+    ConditionalZhangYeung.QuantumState.IsFullySeparable5 (ConditionalZhangYeung.QuantumState.witness ε) ∧
+      ConditionalZhangYeung.QuantumState.quantumZY ε < 0

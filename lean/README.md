@@ -1,23 +1,37 @@
 # Lean formalization
 
-The project uses Lean 4.24.0 and mathlib v4.24.0, with dependency revisions pinned in `lake-manifest.json`.
+This project uses Lean 4.34.0, mathlib v4.34.0, and [Lean-QIT](https://github.com/QuAIR/Lean-QIT) at revision `8a931d4bda61ba503cfc0728704cfef5dedf2cff`. All dependency revisions are pinned in `lake-manifest.json`.
 
 ```sh
 cd lean
 lake exe cache get
 lake build --wfail
+lake env lean Audit.lean
 ```
 
-## Checked statements
+## Main statement
 
-- `ConditionalZhangYeung/SixBranch.lean` defines the six actual branches, their rational probabilities and tangents. It computes all eleven marginal weighted variances, proves their signed sum is `-1/21`, and checks both classical conditional-independence identities and normalization. These finite computations use kernel reduction through `decide`.
-- `ConditionalZhangYeung/Algebra.lean` proves the CMI expansion, cancellation of a common conditioning entropy, balance under modular shifts, and the algebraic purification identity under an explicit complement-entropy premise.
-- `ConditionalZhangYeung/Asymptotic.lean` proves that the logarithmic leading term dominates a quadratically bounded remainder. It gives the explicit cutoff `exp (-(21*C+1)/2)` and proves existence of an interval of negativity from a local remainder bound.
+`WitnessLimit.exists_fully_separable_five_qubit_violation` proves that there is a positive parameter for which the actual six-branch five-qubit density state is fully separable and has negative quantum-conditioned Zhang–Yeung functional.
 
-## Connection to the paper
+The state is built with Lean-QIT's positive trace-one matrices and finite ensembles. Every subsystem entropy is the library's spectral von Neumann entropy of an actual partial trace. Full separability is expressed as a finite convex decomposition into products of five local density states, and proved with the six explicit branches.
 
-The finite calculation verifies the coefficient in Section 3 directly from the state data. The scalar theorem verifies the last implication of that proof. The intervening spectral argument establishing the von Neumann entropy expansion is proved in the manuscript and remains to be formalized. Density matrices, separability, the classical Zhang–Yeung theorem, and Fourier measurement are not defined in this Lean project. In particular, the Lean library does not claim an end-to-end formal proof of the quantum counterexample.
+The proof does not assume the entropy expansion. It establishes the limit of the natural-log functional divided by `t * log t`, for the state at parameter `sqrt t`, and proves that the limit is `1/21`. Since `t * log t` is negative near zero, this yields a violation.
 
-There are no admitted proofs or project-specific axioms. Standard logical foundations inherited from Lean/mathlib are reported by `#print axioms` when auditing the declarations.
+## Proof structure
 
-Run `lake env lean Audit.lean` to print the dependencies of all fourteen proof declarations. The checked declarations depend only on the standard `propext`, `Classical.choice`, and `Quot.sound` foundations; none depends on an admitted-proof axiom.
+- `QuantumState.lean`: the actual five-qubit state, full separability, physical partial traces, and conditioned entropy functional.
+- `QuantumBlockForm.lean`: the marginal matrices as explicit unnormalized two-by-two blocks; their trace, determinant, and spectral entropy.
+- `QubitSpectrum.lean`: characteristic-polynomial roots and the bridge to Lean-QIT's von Neumann entropy.
+- `EntropyLimit.lean`: the entropy contribution of a small eigenvalue, obtained from its determinant coefficient.
+- `BlockAnalysis.lean`: the rank-one and strictly positive block cases.
+- `QuantumCoefficients.lean`: the exact variance table and classification of the physical marginal blocks.
+- `Baseline.lean`: exact cancellation of the entropy functional at the classical starting state.
+- `WitnessLimit.lean`: the finite sums, the limit `1/21`, and the resulting fully separable counterexample.
+- `SixBranch.lean` and `Algebra.lean`: the original rational data, classical independence checks, and entropy-functional identities.
+- `Asymptotic.lean`: an auxiliary scalar remainder-bound theorem retained from the first version.
+
+## Scope
+
+The main quantum counterexample is formalized at the density-matrix and von Neumann entropy level. The formal proof uses a leading-ratio limit sufficient for negativity; it does not additionally state the manuscript's sharper `O(epsilon^2)` remainder estimate. The classical Zhang–Yeung theorem, the other examples, and the general Fourier/purification construction are not formalized here.
+
+There are no admitted proofs or project-specific axioms. `Audit.lean` prints the axiom dependencies of the principal results, including the complete main theorem. GitHub Actions builds the pinned project and runs this audit.

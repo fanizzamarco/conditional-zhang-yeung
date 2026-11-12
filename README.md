@@ -53,6 +53,6 @@ The result is `paper/conditional_zhang_yeung.pdf`.
 
 ## Lean proofs
 
-The [Lean project](lean/README.md) checks the six-branch rational calculation, classical conditional-independence identities, entropy-functional algebra, and the scalar logarithmic-negativity argument. Run `cd lean && lake build --wfail` after installing the pinned toolchain and fetching mathlib's cache. GitHub Actions runs the same build.
+The [Lean formalization](lean/README.md) uses Lean-QIT's density matrices, partial traces, and spectral von Neumann entropy. Its main theorem proves existence of a fully separable five-qubit state with negative conditioned Zhang–Yeung functional. The entropy limit is derived from the concrete marginal matrices, rather than assumed.
 
-The matrix-entropy expansion connecting the finite calculation to the scalar theorem remains an analytic proof in the paper; the Lean project documents that boundary explicitly.
+Run `cd lean && lake build --wfail` after fetching the pinned dependencies and mathlib cache. `lake env lean Audit.lean` reports the main theorem's axiom dependencies. GitHub Actions runs both commands. The scope of the formal proof and the parts of the paper outside it are listed in the Lean project documentation.
