@@ -50,3 +50,9 @@ make paper
 ```
 
 The result is `paper/conditional_zhang_yeung.pdf`.
+
+## Lean proofs
+
+The [Lean project](lean/README.md) checks the six-branch rational calculation, classical conditional-independence identities, entropy-functional algebra, and the scalar logarithmic-negativity argument. Run `cd lean && lake build --wfail` after installing the pinned toolchain and fetching mathlib's cache. GitHub Actions runs the same build.
+
+The matrix-entropy expansion connecting the finite calculation to the scalar theorem remains an analytic proof in the paper; the Lean project documents that boundary explicitly.

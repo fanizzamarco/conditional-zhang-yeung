@@ -1,0 +1,16 @@
+import ConditionalZhangYeung
+
+#print axioms ConditionalZhangYeung.SixBranch.probabilities_sum_to_one
+#print axioms ConditionalZhangYeung.SixBranch.probabilities_positive
+#print axioms ConditionalZhangYeung.SixBranch.variance_table
+#print axioms ConditionalZhangYeung.SixBranch.signed_variance_sum
+#print axioms ConditionalZhangYeung.SixBranch.A_independent_C_given_B
+#print axioms ConditionalZhangYeung.SixBranch.C_independent_D_given_B
+#print axioms ConditionalZhangYeung.SixBranch.entropy_coefficients_sum_zero
+#print axioms ConditionalZhangYeung.SixBranch.entropy_coefficients_balanced
+#print axioms ConditionalZY.zy_cmi_expansion
+#print axioms ConditionalZY.zy_sub_constant
+#print axioms ConditionalZY.zy_add_modular
+#print axioms ConditionalZY.purification_identity
+#print axioms ConditionalZY.negative_of_log_remainder_bound
+#print axioms ConditionalZY.exists_negative_interval_of_log_remainder_bound

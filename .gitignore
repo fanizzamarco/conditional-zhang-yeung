@@ -18,3 +18,4 @@ notes/extended_results/*.toc
 notes/extended_results/*.fls
 notes/extended_results/*.fdb_latexmk
 notes/extended_results/main.pdf
+lean/.lake/
