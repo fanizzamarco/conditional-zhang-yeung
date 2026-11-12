@@ -42,9 +42,9 @@ def secondMoment (mask assignment : Nat) : ℚ :=
   ∑ i : Fin 6,
     if Nat.land (key i) mask = assignment then probability i * tangent i ^ 2 else 0
 
-/-- Blocks containing the exceptional output are nonsingular at epsilon=0,
-so they do not contribute an epsilon^2 log(epsilon^2) term. Empty groups
-have all moments zero and contribute zero as well. -/
+/-- A block containing the exceptional output is either a fixed singleton
+or nonsingular at epsilon=0, so it has no epsilon^2 log(epsilon^2) term.
+Empty groups have all moments zero and contribute zero as well. -/
 def blockVariance (mask assignment : Nat) : ℚ :=
   if Nat.land 4 mask = assignment then 0
   else secondMoment mask assignment - firstMoment mask assignment ^ 2 / mass mask assignment
