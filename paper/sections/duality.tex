@@ -1,4 +1,4 @@
-\section{Why duality produces a quantum violation}
+\section{Duality, purification and quantum conditioning}
 \label{sec:duality}
 
 \subsection{Classical validity of dual inequalities}
@@ -9,9 +9,8 @@ acts on a set function by
  h^\perp(J)=h(N\setminus J)-h(N)+\sum_{i\in J}h(\{i\}).
 \end{equation}
 For $L(h)=\sum_Jc_Jh(J)$, define the formal dual
-$L^\perp(h)=L(h^\perp)$. The word ``dual'' here refers to this
-complement operation, rather than to the convex dual cone of valid
-linear inequalities.
+$L^\perp(h)=L(h^\perp)$. Throughout this section, duality refers to
+the operation~\eqref{eq:dual-profile}.
 
 Duality preserves the Shannon inequalities. For disjoint sets
 $U,V,W,T$ partitioning $N$, direct expansion gives
@@ -20,22 +19,20 @@ $U,V,W,T$ partitioning $N$, direct expansion gives
 \end{equation}
 The other elemental Shannon inequalities are
 $H(X_i\mid X_{N\setminus\{i\}})\ge0$; their duals are zero.
-Consequently a nonnegative combination of elemental Shannon inequalities
-dualizes to another valid classical inequality. This explains why the
-operation preserves the Shannon cone.
+Consequently, the formal dual of any nonnegative combination of
+elemental Shannon inequalities is again a valid classical inequality.
+In particular, the Shannon cone is closed under duality.
 
-It does not preserve all classical entropy inequalities. For a particular
-non-Shannon inequality, the validity of its dual requires a separate
-proof; self-duality up to a permutation of variables is one sufficient
-case. Kaced exhibited a valid five-variable MMRV inequality whose formal
-dual fails on a classical distribution~\cite{Kaced2018}.
-The family in Section~\ref{sec:dual-example} gives such a failure for
-the four-variable Zhang--Yeung functional. Later four-variable nonclosure
-results are also available~\cite{WuLiuKang2023}.
-
-The five-variable inequality $\Z_Q\ge0$ is classically valid by averaging conditional
-laws. The four-variable formal dual $\Z^\perp\ge0$ fails classically.
-The two statements play different roles.
+For non-Shannon inequalities, classical validity of the formal dual
+requires an additional argument. For example, it follows when the
+original inequality is self-dual up to a permutation of the variables.
+In general it fails: Kaced exhibited a valid five-variable MMRV
+inequality whose formal dual is violated by a classical
+distribution~\cite{Kaced2018}. Four-variable nonclosure results were
+subsequently obtained in~\cite{WuLiuKang2023}. The family in
+Section~\ref{sec:dual-example} gives an explicit violation of the formal
+dual of Zhang--Yeung. We now relate this failure of classical duality
+to quantum conditioning.
 
 \subsection{Purification implements the complement operation}
 
@@ -46,7 +43,8 @@ in~\eqref{eq:dual-profile} cancel:
  L^\perp(h)=\sum_Jc_Jh(N\setminus J)-\gamma h(N),
  \qquad \gamma=\sum_Jc_J.
 \end{equation}
-Balance need not imply $\gamma=0$. For Zhang--Yeung both vanish.
+For Zhang--Yeung, we also have $\gamma=0$; this does not follow from
+balance alone.
 
 Let $\ket\Psi_{A_NQ}$ purify a state $\sigma_{A_N}$ and set
 $h(J)=S(A_J)_\sigma$. Purity gives
@@ -57,8 +55,12 @@ Therefore, for every balanced $L$,
 \begin{equation}\label{eq:purification-dual}
  L\bigl(S(A_J\mid Q)_\Psi\bigr)=L^\perp(h).
 \end{equation}
-This is the mechanism: a classical violation of the formal dual becomes
-a quantum-conditioned violation of the original inequality.
+Hence a classical distribution with $L^\perp(h)<0$ gives a
+quantum-conditioned violation of $L$ by purification. If $L\ge0$ is
+classically valid, its conditioned version is also classically valid by
+averaging conditional distributions. Equation~\eqref{eq:purification-dual}
+therefore turns a failure of classical duality into a separation between
+classical and quantum entropy vectors on one additional party.
 
 For the law $p_a$ of Section~\ref{sec:dual-example}, take the canonical
 purification
@@ -68,16 +70,16 @@ purification
 \]
 Its local dimensions are $(2,2,3,3,12)$ and
 $\Z_Q(\Psi_a)=\Z^\perp(H_{p_a})<0$ for $a\ge120$.
-This pure state is entangled. A further local measurement produces a
-fully separable realization of the same value.
+We next show that local measurements yield a fully separable state with
+the same value of $\Z_Q$.
 
-\subsection{Fourier measurement removes the entanglement}
+\subsection{A fully separable realization by Fourier measurement}
 
 Let $p(y)$ be any classical law on
 $\prod_i\{0,\ldots,d_i-1\}$, let $h(J)=H(Y_J)$, and put
 $d_J=\prod_{i\in J}d_i$.
-Measure each $A_i$ of the canonical purification in its Fourier basis.
-Writing the outcomes into classical registers $X_i$ gives
+We measure each $A_i$ of the canonical purification in its Fourier basis
+and store the outcomes in classical registers $X_i$. The resulting state is
 \begin{equation}\label{eq:fourier-state}
  \omega_{X_NQ}=\frac1{d_N}\sum_x\ket x\bra x\otimes
                   \ket{\phi_x}\bra{\phi_x},\qquad
@@ -89,8 +91,8 @@ the $X_i$ are independent and uniform. It satisfies
 \begin{equation}\label{eq:fourier-profile}
  S(X_J\mid Q)_\omega=\ln d_J+h(N\setminus J)-h(N).
 \end{equation}
-To see this, average the phases over $x_{J^c}$ while keeping $x_J$
-fixed. The conditional memory state splits into orthogonal rank-one
+Indeed, after averaging the phases over $x_{J^c}$ with $x_J$ fixed,
+the conditional memory state splits into orthogonal rank-one
 blocks indexed by $y_{J^c}$. Their eigenvalues are the marginal
 probabilities $p_{J^c}(y_{J^c})$. Thus its entropy is $h(J^c)$,
 independently of $x_J$. Since $X_J$ is uniform and $S(Q)=h(N)$,
@@ -107,20 +109,22 @@ dimension twelve. At $a=128$, the proof above gives the explicit bound
 $\Z_Q<-1/11440$ bits. Correlations among the visible classical registers
 are therefore unnecessary for the violation.
 
-Kaced's theorem supplies an earlier instance of the same mechanism.
-His classical five-variable distribution violates the dual of the
-MMRV inequality. Equation~\eqref{eq:purification-dual} turns it into a
-six-party quantum-conditioned MMRV violation;
-\eqref{eq:fourier-state} then makes the state fully separable with five
-independent uniform classical registers. This quantum consequence follows
-from his classical result and the construction above. The six-product
-example of Section~\ref{sec:analytic} realizes the Zhang--Yeung violation
-directly on five qubits.
+The same construction applies to Kaced's classical five-variable
+distribution violating the dual of the MMRV
+inequality~\cite{Kaced2018}. By~\eqref{eq:purification-dual}, its
+purification violates the quantum-conditioned MMRV inequality on six
+parties. Fourier measurement then gives a fully separable violation with
+five independent uniform classical registers. Thus Kaced's nonclosure
+theorem already implies an entropy separation between classical and
+fully separable quantum states on six parties. Our six-state construction
+in Section~\ref{sec:analytic} gives such a separation on five qubits
+using Zhang--Yeung.
 
 \paragraph{Reproducibility.}
 The accompanying code checks the six-branch variance table, the symbolic
 count identity~\eqref{eq:dual-counts}, the integer comparisons, and the
 rational interval~\eqref{eq:rational-gap}. These checks use exact
-arithmetic for the signs. The analytic proof
-in Section~\ref{sec:analytic} establishes the small-parameter range
-independently of a finite entropy evaluation.
+arithmetic. A Lean formalization also proves the existence of a fully
+separable five-qubit state with $\Z_Q<0$ for the family in
+Section~\ref{sec:analytic}, using density matrices, partial traces and
+von Neumann entropy.

@@ -1,14 +1,17 @@
-\section{A finite witness and a dual family}
+\section{Further examples}
 \label{sec:further}
 
-The six-state family explains the negative sign analytically. Two further
-examples serve different purposes: one gives a finite rational state with
-a certified gap; the other makes the role of duality explicit.
+We next give an explicit rational counterexample and show that its
+violation persists under a full-rank perturbation. We then construct a
+classical family that yields quantum counterexamples through duality.
 
 \subsection{A rational five-qubit state and its full-rank perturbation}
 
-For each row below, normalize the qubit amplitude $r_x$ and prepare
-$\ket x\bra x\otimes r_xr_x^T/(r_x^Tr_x)$ with probability $p_x$:
+Consider the fully separable state
+\[
+ \rho_* = \sum_x p_x\ket x\bra x\otimes\frac{r_xr_x^T}{r_x^Tr_x},
+\]
+with probabilities $p_x$ and real qubit amplitudes $r_x$ given by
 \begin{center}
 \begin{tabular}{ccc}
 \toprule
@@ -22,8 +25,7 @@ $0111$&$1/28$&$(1,8)^T$\\
 $1111$&$5/28$&$(0,1)^T$\\\bottomrule
 \end{tabular}
 \end{center}
-Call the resulting state $\rho_*$. Its entries are rational and it is
-fully separable. Direct evaluation gives the exact enclosure
+Its entries are rational. Evaluating the required entropies gives
 \begin{equation}\label{eq:rational-gap}
  -\frac{88680431829721}{10^{18}}
  \le (\Z_Q(\rho_*))_{\rm bits}
@@ -37,15 +39,15 @@ roots, followed by the convergent series
  \quad z=\frac{u-1}{u+1},\qquad
  0\le R_m\le\frac{2z^{2m+1}}{(2m+1)(1-z^2)},
 \]
-after range reduction to $1\le u\le2$, prove the enclosure.
-The accompanying program implements these finite bounds.
+after range reduction to $1\le u\le2$, prove~\eqref{eq:rational-gap}.
+The accompanying code implements these bounds using exact arithmetic.
 
 The violation persists at full rank. Set $\eta=2^{-24}$ and
 \[
  \rho_{*,\eta}=(1-\eta)\rho_*+\eta I_{32}/32.
 \]
 This state is fully separable with smallest eigenvalue at least $2^{-29}$.
-Trace distance from $\rho_*$ is at most $\eta$. The entropy continuity
+Its trace distance from $\rho_*$ is at most $\eta$. The entropy continuity
 bound~\cite{Audenaert2007}, applied to the coefficients
 in~\eqref{eq:coefficients}, gives in bits
 \[
@@ -62,9 +64,9 @@ Theorem~\ref{thm:main}.
 \subsection{A classical law with a negative dual}
 \label{sec:dual-example}
 
-Let $a>0$, $N_a=2a+30$, and assign the following weights to twelve
-classical tuples. Each tuple in a row receives the indicated weight.
-Divide all weights by $N_a$ to obtain a probability law $p_a$.
+Let $a>0$ and $N_a=2a+30$. We define a classical distribution $p_a$
+on twelve tuples by assigning each tuple in the table the indicated
+weight divided by $N_a$.
 \begin{center}
 \begin{tabular}{lc}
 \toprule
@@ -102,7 +104,6 @@ Using $\ln2>2/3$, we obtain
  <\left(\frac{48}{a}-\frac25\right)\ln2\le0
  \qquad(a\ge120).
 \end{equation}
-Thus the complementary functional is negative on an ordinary classical
-law. This does not contradict Zhang--Yeung: complementing the subsets
-changes the inequality. The next section explains why this classical
-failure nevertheless produces a quantum violation of~\eqref{eq:conditioned}.
+Thus $\Z^\perp$ is negative on a classical distribution for every
+$a\ge120$. In the next section, we show that this gives both a pure-state
+and a fully separable violation of~\eqref{eq:conditioned}.

@@ -1,32 +1,46 @@
-\section{An entropy inequality that detects quantumness}
+\section{Introduction and main result}
 
-A state is fully classical when it is diagonal in a local product basis.
-Separable states form a larger
-class: their local factors need not be jointly diagonalizable. Entropies
-can distinguish these two classes, even when every party is a qubit.
+Entropy inequalities constrain the correlations that can occur among the
+subsystems of a multipartite state. In this work, we show that these
+constraints can distinguish fully separable quantum states from classical
+probability distributions. We obtain this separation using the
+Zhang--Yeung inequality conditioned on a common quantum memory.
 
-Write $S(R)=-\Tr\rho_R\ln\rho_R$ and
+A fully classical state is diagonal in a local product basis. A fully
+separable state is a convex combination of product states, whose local
+factors need not be jointly diagonalizable. Our five-qubit counterexamples
+have four classical registers and one qubit memory. Thus noncommuting states in a
+single register suffice to violate an entropy inequality that holds for
+every classical distribution.
+
+Let $S(R)=-\Tr\rho_R\ln\rho_R$ denote the von Neumann entropy of a
+marginal, and let
 \[
- I(A:B\mid C)=S(AC)+S(BC)-S(C)-S(ABC).
+ I(A:B\mid C)=S(AC)+S(BC)-S(C)-S(ABC)
 \]
-All analytic formulas use natural logarithms; finite numerical values
-labelled in bits use base two. The classical Zhang--Yeung inequality
-\cite{ZY1998} is $\Z\ge0$, where
+denote conditional mutual information. We use natural logarithms unless
+a numerical value is explicitly given in bits. For four classical
+variables, the Zhang--Yeung inequality~\cite{ZY1998} states that
+$\Z\ge0$, where
 \begin{equation}\label{eq:ordinary}
 \begin{split}
  \Z={}&2I(A:B\mid C)+I(A:C\mid B)+I(B:C\mid A)\\
       &+I(A:B\mid D)+I(C:D)-I(A:B).
 \end{split}
 \end{equation}
-Condition every term on one further register $Q$:
+We consider the corresponding quantity conditioned throughout on a
+further register $Q$:
 \begin{equation}\label{eq:conditioned}
 \begin{split}
  \Z_Q={}&2I(A:B\mid CQ)+I(A:C\mid BQ)+I(B:C\mid AQ)\\
       &+I(A:B\mid DQ)+I(C:D\mid Q)-I(A:B\mid Q).
 \end{split}
 \end{equation}
-For five classical variables, $\Z_Q\ge0$: apply Zhang--Yeung to the
-conditional distribution given $Q=q$, then average over $q$.
+For five classical registers, $\Z_Q\ge0$ follows by applying
+Zhang--Yeung to each conditional distribution given $Q=q$ and averaging
+over $q$.
+Our main result shows that a quantum memory changes this conclusion,
+even for fully separable states.
 
 \begin{theorem}\label{thm:main}
 There are fully separable states of five qubits $A,B,C,D,Q$ for which
@@ -40,27 +54,25 @@ for all sufficiently small nonzero $\varepsilon$.
 Full-rank fully separable counterexamples also exist.
 \end{theorem}
 
-The six-state construction and its proof appear in
-Section~\ref{sec:analytic}; a finite full-rank example follows in
-Section~\ref{sec:further}. A negative value of~\eqref{eq:conditioned}
-therefore witnesses correlations that have no fully classical entropy
-model, without requiring entanglement. Here ``fully classical'' permits
-any choice of local bases: the obstruction is the entropy vector itself.
-In our examples, all noncommuting conditional states reside in $Q$.
+We prove the asymptotic expansion in Section~\ref{sec:analytic} and give
+an explicit full-rank example in Section~\ref{sec:further}. A negative
+value of~\eqref{eq:conditioned} rules out every classical distribution
+with the same marginal entropies. The inequality therefore witnesses
+quantumness without entanglement.
 
-For later calculations, let $X_I$ denote the subset $I$ of $A,B,C,D$.
-The entropy coefficients of~\eqref{eq:ordinary} are
+For the calculations below, write $X_I$ for the registers indexed by
+$I\subseteq\{A,B,C,D\}$. Expanding~\eqref{eq:ordinary} in entropies
+gives the coefficients
 \begin{equation}\label{eq:coefficients}
 \begin{array}{c|rrrrrrrrrrr}
 I&A&B&C&AB&AC&BC&AD&BD&CD&ABC&ABD\\\hline
 c_I&-2&-2&-1&3&3&3&1&1&-1&-4&-1.
 \end{array}
 \end{equation}
-They obey $\sum_I c_I=0$ and $\sum_{I\ni i}c_I=0$ for each key $i$.
+They obey $\sum_I c_I=0$ and $\sum_{I\ni i}c_I=0$ for each register $i$.
 Thus, with $h_Q(I)=S(X_I\mid Q)=S(X_IQ)-S(Q)$,
 \begin{equation}\label{eq:conditional-functional}
  \Z_Q=\sum_I c_Ih_Q(I)=\sum_I c_IS(X_IQ).
 \end{equation}
-Viewed as a five-party inequality, $\Z_Q\ge0$ is balanced in all five
-parties. Its failure on a separable state shows that balanced classical
-inequalities can detect quantumness beyond entanglement.
+In particular, the classical five-party inequality $\Z_Q\ge0$ is
+balanced in every party, including $Q$.
