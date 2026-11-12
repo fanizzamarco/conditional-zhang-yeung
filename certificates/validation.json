@@ -7,6 +7,16 @@
       "program": "check_identities.py"
     },
     {
+      "certificate": "six_branch.json",
+      "passed": true,
+      "program": "certify_six_branch.py"
+    },
+    {
+      "certificate": "dual_family.json",
+      "passed": true,
+      "program": "certify_dual_family.py"
+    },
+    {
       "certificate": "classical_dual.json",
       "passed": true,
       "program": "certify_classical_dual.py"

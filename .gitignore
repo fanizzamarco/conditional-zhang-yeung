@@ -11,3 +11,10 @@ paper/*.fdb_latexmk
 paper/*.synctex.gz
 paper/main.pdf
 tmp/
+notes/extended_results/*.aux
+notes/extended_results/*.log
+notes/extended_results/*.out
+notes/extended_results/*.toc
+notes/extended_results/*.fls
+notes/extended_results/*.fdb_latexmk
+notes/extended_results/main.pdf

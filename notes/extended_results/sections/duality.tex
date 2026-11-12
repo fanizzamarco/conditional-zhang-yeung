@@ -1,0 +1,198 @@
+\section{Duality, purification, and quantum conditioning}
+\label{sec:duality}
+
+Polymatroid duality gives a direct explanation of why conditioning on a
+quantum register need not preserve a classical information inequality.
+The connection concerns the conditioning operation itself; it does not
+identify a conditional entropy profile with the marginal entropy profile
+of the same number of quantum parties.
+
+Let $N=\{1,\ldots,m\}$, let $h(\varnothing)=0$, and write
+\[
+  L(h)=\sum_{\varnothing\ne J\subseteq N}c_Jh(J),\qquad
+  b_i=\sum_{J\ni i}c_J,\qquad
+  \gamma=\sum_{\varnothing\ne J\subseteq N}c_J.
+\]
+The functional $L$ is balanced when $b_i=0$ for every $i$.
+Balancing does not in general imply $\gamma=0$.
+Following the duality convention used by Kaced~\cite{Kaced2018}, define
+\begin{equation}
+  h^\perp(J)=h(N\setminus J)-h(N)+\sum_{i\in J}h(\{i\}).
+  \label{eq:polymatroid-dual}
+\end{equation}
+The formal dual functional is $L^\perp(h)=L(h^\perp)$, so
+\begin{equation}
+  L^\perp(h)=\sum_Jc_Jh(N\setminus J)-\gamma h(N)
+                  +\sum_i b_i h(\{i\}).
+  \label{eq:dual-functional}
+\end{equation}
+In particular, the singleton terms disappear for a balanced functional,
+but the term $-\gamma h(N)$ must still be retained.
+
+\begin{proposition}[Purification realizes the complement terms]
+\label{prop:duality-purification}
+Let $\sigma_{A_N}$ be a finite-dimensional state, let
+$\ket{\Psi}_{A_NQ}$ purify it, and set
+$h_\sigma(J)=S(\sigma_{A_J})$ and
+$f_\Psi(J)=S(A_J\mid Q)_\Psi$.
+Then
+\begin{equation}
+  f_\Psi(J)=h_\sigma(N\setminus J)-h_\sigma(N),
+  \qquad
+  L(f_\Psi)=L^\perp(h_\sigma)-\sum_i b_i h_\sigma(\{i\}).
+  \label{eq:pure-conditional-dual}
+\end{equation}
+Consequently $L(f_\Psi)=L^\perp(h_\sigma)$ whenever $L$ is balanced.
+\end{proposition}
+
+\begin{proof}
+For a spectral decomposition
+$\sigma=\sum_a\lambda_a\ket{e_a}\bra{e_a}$, one may choose the
+canonical purification
+\[
+  \ket{\Psi}_{A_NQ}
+       =\sum_a\sqrt{\lambda_a}\ket{e_a}_{A_N}\ket{a}_Q.
+\]
+Purity gives $S(A_JQ)_\Psi=S(A_{N\setminus J})_\sigma$ and
+$S(Q)_\Psi=S(A_N)_\sigma$.  Subtracting these equalities proves the
+first identity in~\eqref{eq:pure-conditional-dual}; summation and
+\eqref{eq:dual-functional} prove the second.
+\end{proof}
+
+The systems $A_i$ in this proposition are quantum systems.  Even when
+$\sigma$ is diagonal, its canonical purification is a coherent state,
+not a state with classical registers $A_i$.  A further Fourier
+measurement produces a classical--quantum realization and, at the same
+time, makes the classical registers mutually independent.
+
+\begin{proposition}[A classical--quantum realization of the dual]
+\label{prop:fourier-dual}
+Let $Y_1,\ldots,Y_m$ have a joint law $p(y)$ on
+$\prod_{i=1}^m\{0,\ldots,d_i-1\}$, and put
+$h(J)=H(Y_J)$ and $d_J=\prod_{i\in J}d_i$.
+There is a state with independent uniform classical registers
+$X_1,\ldots,X_m$ and a quantum register $Q$ such that
+\begin{equation}
+  f(J):=H(X_J\mid Q)
+      =\log_2d_J+h(N\setminus J)-h(N).
+  \label{eq:fourier-dual-profile}
+\end{equation}
+The memory can be chosen to have dimension $|\operatorname{supp}p|$.
+For every linear functional $L$ as above,
+\begin{equation}
+  L(f)=L^\perp(h)+\sum_i b_i\bigl(\log_2d_i-h(\{i\})\bigr).
+  \label{eq:fourier-dual-functional}
+\end{equation}
+Thus $L(f)=L^\perp(h)$ for balanced $L$.
+\end{proposition}
+
+\begin{proof}
+Purify the diagonal state associated with $p$ as
+\[
+  \ket{\Omega}_{R_NQ}
+       =\sum_y\sqrt{p(y)}\ket{y}_{R_N}\ket{y}_Q.
+\]
+The labels with $p(y)=0$ can be omitted from $Q$.
+Measure each $R_i$ in its discrete Fourier basis and record the outcome
+as $X_i$.  With
+\[
+  \ket{\phi_x}_Q
+       =\sum_y\sqrt{p(y)}
+          \exp\!\left(-2\pi\mathrm{i}\sum_i\frac{x_i y_i}{d_i}\right)
+          \ket{y}_Q,
+\]
+the resulting state is
+\begin{equation}
+  \rho_{X_NQ}=\frac1{d_N}\sum_x
+        \ket{x}\bra{x}_{X_N}\otimes\ket{\phi_x}\bra{\phi_x}_Q.
+  \label{eq:fourier-cq-state}
+\end{equation}
+Every $\ket{\phi_x}$ has norm one.  Hence $X_N$ is uniform on the
+Cartesian product, and its components are independent.  Averaging over
+all $x$ removes the phases, giving
+$\rho_Q=\sum_y p(y)\ket{y}\bra{y}$ and $S(Q)=h(N)$.
+
+Fix a subset $J$ and write $K=N\setminus J$.
+Conditioning on $X_J=x_J$ and averaging over $X_K$ leaves the mutually
+orthogonal rank-one blocks
+\[
+  \rho_{Q\mid x_J}=\sum_{y_K}
+       \ket{v^{x_J}_{y_K}}\bra{v^{x_J}_{y_K}},
+  \qquad
+  \ket{v^{x_J}_{y_K}}
+       =\sum_{y_J}\sqrt{p(y_J,y_K)}
+          \exp\!\left(-2\pi\mathrm{i}\sum_{j\in J}
+                              \frac{x_j y_j}{d_j}\right)
+          \ket{y_J,y_K}.
+\]
+Their traces are $p_K(y_K)$, so $S(\rho_{Q\mid x_J})=h(K)$ for
+every $x_J$.  The entropy formula for a classical--quantum state yields
+$S(X_JQ)=\log_2d_J+h(K)$, proving
+\eqref{eq:fourier-dual-profile}.  Finally,
+\[
+  L(f)=\sum_Jc_Jh(N\setminus J)-\gamma h(N)
+                               +\sum_i b_i\log_2d_i,
+\]
+which is~\eqref{eq:fourier-dual-functional}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:dual-obstruction}
+If a balanced functional $L$ is nonnegative on every profile
+$J\mapsto H(X_J\mid Q)$ of finite classical registers conditioned on
+a quantum register, then $L^\perp$ is a valid classical information
+inequality.  Equivalently, a classical law with $L^\perp(h)<0$ produces
+a violation of the quantum-conditioned form of $L$, with independent
+uniform classical registers.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:fourier-dual} to the classical law in question.
+\end{proof}
+
+Kaced proved that the closure of the classical entropy region is not
+closed under polymatroid duality for five or more variables.  His proof
+uses a classical five-variable distribution that violates the formal
+dual of the balanced Makarychev--Makarychev--Romashchenko--Vereshchagin
+(MMRV) inequality~\cite{Kaced2018}.  Corollary~\ref{cor:dual-obstruction}
+therefore gives a quantum consequence: the MMRV inequality can fail
+after conditioning every entropy on one quantum register, even when
+the five displayed registers are classical, independent and uniform.
+This consequence follows from Kaced's classical counterexample and
+the explicit purification-and-measurement construction above.
+
+The result here concerns the specific four-variable Zhang--Yeung
+functional~\cite{ZY1998}.  Theorem~\ref{thm:conditioned-witness} gives
+a fully separable five-qubit counterexample: four classical bits and
+a qubit memory suffice.  The dephasing construction in
+Section~\ref{sec:dephasing} gives a different counterexample in which
+the four classical bits are independent and the memory has dimension
+four.  Its analytic family also shows that changing a fixed coefficient
+of the indicated three-conditional-mutual-information correction cannot
+restore the inequality throughout that family.  These are specific
+properties of the Zhang--Yeung examples beyond the general obstruction
+supplied by duality.
+Four-variable nonclosure under polymatroid duality was subsequently
+established by Wu, Liu and Kang~\cite{WuLiuKang2023}; that general
+nonclosure statement by itself does not identify the separating
+functional with the Zhang--Yeung functional.
+Beigi and Gohari~\cite[Theorem~3]{BeigiGohari2014}
+previously proved that, for a fixed joint classical distribution,
+quantum conditioning can produce a tuple of conditional entropies
+that no classical conditioning register produces for that distribution.
+Their comparison retains the underlying distribution as part of the
+data; it does not specify a Zhang--Yeung violation.  Here the negative
+value of the universally valid classical functional $\Z$ excludes a
+classical conditional realization even when the underlying distribution
+is allowed to vary.
+
+For comparison, conditioning a valid classical information inequality
+on a classical register preserves it: evaluate the inequality on the
+conditional law for each value of that register and average.
+The purification identities show why the corresponding quantum
+operation has a different effect.  It introduces complement entropies,
+and balanced functionals evaluate those terms as a formal dual.
+Neither this observation nor a negative value of $L(f)$ assigns the
+shared memory $Q$ to disjoint parties.  The four-register conditional
+Zhang--Yeung violation consequently does not constitute a violation of
+the unconditioned four-party von Neumann entropy inequality.

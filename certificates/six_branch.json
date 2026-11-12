@@ -1,0 +1,251 @@
+{
+  "analytic_negativity": "all sufficiently small nonzero real epsilon",
+  "block_variances": {
+    "A": {
+      "0": {
+        "kernel_coefficient": "0",
+        "type": "contains_exceptional_branch"
+      },
+      "1": {
+        "kernel_coefficient": "2/7",
+        "type": "rank_one_at_zero"
+      }
+    },
+    "AB": {
+      "00": {
+        "kernel_coefficient": "0",
+        "type": "contains_exceptional_branch"
+      },
+      "01": {
+        "kernel_coefficient": "9/7",
+        "type": "rank_one_at_zero"
+      },
+      "11": {
+        "kernel_coefficient": "2/7",
+        "type": "rank_one_at_zero"
+      }
+    },
+    "ABC": {
+      "001": {
+        "kernel_coefficient": "0",
+        "type": "contains_exceptional_branch"
+      },
+      "010": {
+        "kernel_coefficient": "0",
+        "type": "rank_one_at_zero"
+      },
+      "011": {
+        "kernel_coefficient": "8/7",
+        "type": "rank_one_at_zero"
+      },
+      "110": {
+        "kernel_coefficient": "0",
+        "type": "rank_one_at_zero"
+      },
+      "111": {
+        "kernel_coefficient": "0",
+        "type": "rank_one_at_zero"
+      }
+    },
+    "ABD": {
+      "000": {
+        "kernel_coefficient": "0",
+        "type": "contains_exceptional_branch"
+      },
+      "010": {
+        "kernel_coefficient": "6/7",
+        "type": "rank_one_at_zero"
+      },
+      "011": {
+        "kernel_coefficient": "0",
+        "type": "rank_one_at_zero"
+      },
+      "110": {
+        "kernel_coefficient": "0",
+        "type": "rank_one_at_zero"
+      },
+      "111": {
+        "kernel_coefficient": "0",
+        "type": "rank_one_at_zero"
+      }
+    },
+    "AC": {
+      "00": {
+        "kernel_coefficient": "0",
+        "type": "rank_one_at_zero"
+      },
+      "01": {
+        "kernel_coefficient": "0",
+        "type": "contains_exceptional_branch"
+      },
+      "10": {
+        "kernel_coefficient": "0",
+        "type": "rank_one_at_zero"
+      },
+      "11": {
+        "kernel_coefficient": "0",
+        "type": "rank_one_at_zero"
+      }
+    },
+    "AD": {
+      "00": {
+        "kernel_coefficient": "0",
+        "type": "contains_exceptional_branch"
+      },
+      "01": {
+        "kernel_coefficient": "0",
+        "type": "rank_one_at_zero"
+      },
+      "10": {
+        "kernel_coefficient": "0",
+        "type": "rank_one_at_zero"
+      },
+      "11": {
+        "kernel_coefficient": "0",
+        "type": "rank_one_at_zero"
+      }
+    },
+    "B": {
+      "0": {
+        "kernel_coefficient": "0",
+        "type": "contains_exceptional_branch"
+      },
+      "1": {
+        "kernel_coefficient": "34/21",
+        "type": "rank_one_at_zero"
+      }
+    },
+    "BC": {
+      "01": {
+        "kernel_coefficient": "0",
+        "type": "contains_exceptional_branch"
+      },
+      "10": {
+        "kernel_coefficient": "2/21",
+        "type": "rank_one_at_zero"
+      },
+      "11": {
+        "kernel_coefficient": "8/7",
+        "type": "rank_one_at_zero"
+      }
+    },
+    "BD": {
+      "00": {
+        "kernel_coefficient": "0",
+        "type": "contains_exceptional_branch"
+      },
+      "10": {
+        "kernel_coefficient": "6/7",
+        "type": "rank_one_at_zero"
+      },
+      "11": {
+        "kernel_coefficient": "0",
+        "type": "rank_one_at_zero"
+      }
+    },
+    "C": {
+      "0": {
+        "kernel_coefficient": "2/21",
+        "type": "rank_one_at_zero"
+      },
+      "1": {
+        "kernel_coefficient": "0",
+        "type": "contains_exceptional_branch"
+      }
+    },
+    "CD": {
+      "00": {
+        "kernel_coefficient": "0",
+        "type": "rank_one_at_zero"
+      },
+      "01": {
+        "kernel_coefficient": "0",
+        "type": "rank_one_at_zero"
+      },
+      "10": {
+        "kernel_coefficient": "0",
+        "type": "contains_exceptional_branch"
+      },
+      "11": {
+        "kernel_coefficient": "0",
+        "type": "rank_one_at_zero"
+      }
+    }
+  },
+  "branches": [
+    {
+      "ABCD": "0100",
+      "memory": "(epsilon*(1)|0>+|1>)/sqrt(1+epsilon**2*(1)**2)",
+      "probability": "2/7"
+    },
+    {
+      "ABCD": "0010",
+      "memory": "|0>",
+      "probability": "1/7"
+    },
+    {
+      "ABCD": "0110",
+      "memory": "(epsilon*(-2)|0>+|1>)/sqrt(1+epsilon**2*(-2)**2)",
+      "probability": "1/7"
+    },
+    {
+      "ABCD": "1110",
+      "memory": "(epsilon*(0)|0>+|1>)/sqrt(1+epsilon**2*(0)**2)",
+      "probability": "1/7"
+    },
+    {
+      "ABCD": "1101",
+      "memory": "(epsilon*(2)|0>+|1>)/sqrt(1+epsilon**2*(2)**2)",
+      "probability": "1/7"
+    },
+    {
+      "ABCD": "0111",
+      "memory": "(epsilon*(2)|0>+|1>)/sqrt(1+epsilon**2*(2)**2)",
+      "probability": "1/7"
+    }
+  ],
+  "classical_equality_checks": {
+    "A_independent_C_given_B": true,
+    "C_independent_D_given_B": true
+  },
+  "conditional_ZY_at_zero": "0",
+  "conditional_ZY_nats_leading_term": "(1/21)*epsilon**2*ln(epsilon**2)",
+  "dimensions": [
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "entropy_coefficients": {
+    "A": -2,
+    "AB": 3,
+    "ABC": -4,
+    "ABD": -1,
+    "AC": 3,
+    "AD": 1,
+    "B": -2,
+    "BC": 3,
+    "BD": 1,
+    "C": -1,
+    "CD": -1
+  },
+  "kernel_variance_coefficients": {
+    "A": "2/7",
+    "AB": "11/7",
+    "ABC": "8/7",
+    "ABD": "6/7",
+    "AC": "0",
+    "AD": "0",
+    "B": "34/21",
+    "BC": "26/21",
+    "BD": "6/7",
+    "C": "2/21",
+    "CD": "0"
+  },
+  "memory_at_zero_is_copy_of_B": true,
+  "normalization_verified": true,
+  "party_order": "ABCDQ",
+  "remainder": "O(epsilon**2)",
+  "signed_variance_sum": "-1/21"
+}

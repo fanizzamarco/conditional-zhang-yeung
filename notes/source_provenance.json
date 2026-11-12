@@ -1,0 +1,48 @@
+{
+  "revision": "2026-11-12",
+  "sources": [
+    {
+      "filename": "research_note.pdf",
+      "pages": 33,
+      "sha256": "79ab72264613388b7799345d00e6e3ce2d0d0ac3666e3aa160726bd4b7a2f589",
+      "role": "Primary source for the exposition, witnesses, and analytic proofs",
+      "used_sections": [
+        {
+          "source": "2.3, pages 4–5",
+          "manuscript": "3",
+          "content": "Six-product-state analytic witness"
+        },
+        {
+          "source": "2.1–2.2, pages 3–4",
+          "manuscript": "4.1",
+          "content": "Rational seven-state witness and full-rank perturbation"
+        },
+        {
+          "source": "3.1–3.2, pages 8–9",
+          "manuscript": "4.2 and 5.2",
+          "content": "Twelve-atom dual family and purification"
+        },
+        {
+          "source": "3.5, page 11",
+          "manuscript": "5",
+          "content": "Classical duality and Kaced precedent"
+        }
+      ]
+    },
+    {
+      "filename": "quantum_zhang_yeung_integrated.pdf",
+      "pages": 62,
+      "sha256": "f7b737ed0355743636abc5965fe1fdcb9e31e2748847b109cb155576db98ddc7",
+      "role": "Context for the ordinary four-party problem and restricted positive results",
+      "used_sections": [
+        {
+          "source": "Summary and sections 1–3",
+          "manuscript": "2",
+          "content": "Distinction between the ordinary four-party target and quantum conditioning"
+        }
+      ]
+    }
+  ],
+  "notation": "ABCD party order as in research_note.pdf; analytic logarithms natural, numerical values explicitly labelled in bits",
+  "selection": "Compact paper: six-state analytic witness, finite rational five-qubit witness, twelve-atom dual family, and general purification/Fourier mechanism. Other results remain outside the main manuscript."
+}

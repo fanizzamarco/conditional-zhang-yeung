@@ -10,6 +10,8 @@ from common import ROOT, output_argument, write_certificate
 
 JOBS = [
     ("check_identities", "identities.json"),
+    ("certify_six_branch", "six_branch.json"),
+    ("certify_dual_family", "dual_family.json"),
     ("certify_classical_dual", "classical_dual.json"),
     ("certify_type_class", "type_class.json"),
     ("certify_five_qubit", "five_qubit.json"),

@@ -1,0 +1,106 @@
+\section{Six product states: an analytic violation}
+\label{sec:analytic}
+
+For real $\varepsilon$, set
+\[
+ \ket{q_t(\varepsilon)}
+ =\frac{\varepsilon t\ket0+\ket1}{\sqrt{1+\varepsilon^2t^2}}.
+\]
+Prepare four classical bits and a qubit memory according to
+\begin{equation}\label{eq:six-branches}
+\begin{array}{c|c|c}
+ ABCD&p_x&\ket{\psi_x(\varepsilon)}_Q\\\hline
+0100&2/7&\ket{q_1}\\
+0010&1/7&\ket0\\
+0110&1/7&\ket{q_{-2}}\\
+1110&1/7&\ket{q_0}\\
+1101&1/7&\ket{q_2}\\
+0111&1/7&\ket{q_2}
+\end{array}
+\qquad
+\rho_\varepsilon=\sum_xp_x\ket x\bra x\otimes
+                    \ket{\psi_x(\varepsilon)}\bra{\psi_x(\varepsilon)}.
+\end{equation}
+The four-bit projectors are products, so $\rho_\varepsilon$ is fully
+separable for every $\varepsilon$.
+
+\paragraph{The classical equality point.}
+At $\varepsilon=0$, the memory records $B$ perfectly: the exceptional
+branch $0010$ has $B=0$ and output $\ket0$, while the other five branches
+have $B=1$ and output $\ket1$. Every mutual information
+in~\eqref{eq:conditioned} with $B$ as an argument then vanishes, leaving
+\[
+ \Z_Q(\rho_0)=I(A:C\mid B)+I(C:D\mid B)=0.
+\]
+To check the last equality, condition on $B=1$. Then $C$ is fair.
+For $C=0$, $AD$ has weights $2/3,1/3$ on $00,11$; for $C=1$, it is
+uniform on $00,10,01$. Both laws have
+$\Pr(A=0)=\Pr(D=0)=2/3$. Thus $A$ and $D$ are each independent of
+$C$ given $B$. The $B=0$ branch is deterministic.
+
+\paragraph{Small eigenvalues determine the sign.}
+To calculate $S(X_IQ)$, group the six branches by their value of $X_I$.
+Each group $G$ contributes the entropy of its unnormalized memory block.
+A group containing $0010$ and another branch is positive definite at
+zero; its entropy is analytic nearby. The exceptional singleton is fixed.
+Every remaining group has a block
+\begin{equation}\label{eq:variance-block}
+ M_G(\varepsilon)=\sum_{x\in G}\frac{p_x}{1+\varepsilon^2t_x^2}
+ \begin{pmatrix}
+ \varepsilon^2t_x^2&\varepsilon t_x\\
+ \varepsilon t_x&1
+ \end{pmatrix}.
+\end{equation}
+Its trace $P_G=\sum_{x\in G}p_x$ is constant. Expanding the determinant,
+and dividing by the eigenvalue that tends to $P_G$, gives its small
+eigenvalue:
+\begin{equation}\label{eq:weighted-variance}
+ \lambda_G(\varepsilon)=a_G\varepsilon^2+O(\varepsilon^4),\qquad
+ a_G=\sum_{x\in G}p_xt_x^2
+       -\frac{(\sum_{x\in G}p_xt_x)^2}{P_G}.
+\end{equation}
+This is a weighted variance. If $a_G=0$, all $t_x$ in the group coincide
+and the block remains rank one. Otherwise its new eigenvalue contributes
+$-a_G\varepsilon^2\ln\varepsilon^2+O(\varepsilon^2)$ to the entropy.
+
+Changing $\varepsilon$ to $-\varepsilon$ conjugates every memory block by
+$\operatorname{diag}(-1,1)$. Thus all marginal entropies are even, and
+the analytic contributions have no linear term. Summing the finitely
+many blocks gives
+\begin{equation}\label{eq:entropy-asymptotic}
+ S(X_IQ)_\varepsilon=S(X_IQ)_0
+       -a_I\varepsilon^2\ln\varepsilon^2+O(\varepsilon^2),
+ \qquad a_I=\sum_{G:\,0010\notin G}a_G.
+\end{equation}
+The coefficients require only rational arithmetic:
+\begin{center}
+\begin{tabular}{crr@{\qquad}crr}
+\toprule
+$I$&$c_I$&$a_I$&$I$&$c_I$&$a_I$\\\midrule
+$A$&$-2$&$2/7$&$AD$&$1$&$0$\\
+$B$&$-2$&$34/21$&$BD$&$1$&$6/7$\\
+$C$&$-1$&$2/21$&$CD$&$-1$&$0$\\
+$AB$&$3$&$11/7$&$ABC$&$-4$&$8/7$\\
+$AC$&$3$&$0$&$ABD$&$-1$&$6/7$\\
+$BC$&$3$&$26/21$&&&\\\bottomrule
+\end{tabular}
+\end{center}
+For example, the $B=1$ block has
+$\sum p_xt_x^2=2$, $\sum p_xt_x=4/7$ and $P_G=6/7$,
+so $a_B=2-(4/7)^2/(6/7)=34/21$.
+The signed sum is
+\[
+ \sum_Ic_Ia_I=-\frac1{21}.
+\]
+Substituting into~\eqref{eq:conditional-functional}, with
+$\Z_Q(\rho_0)=0$, proves~\eqref{eq:main-asymptotic}. The logarithm
+tends to $-\infty$, so its negative contribution dominates the bounded
+$O(\varepsilon^2)$ coefficient. This proves the first part of
+Theorem~\ref{thm:main}.
+
+At zero, the memory outputs commute. For small nonzero $\varepsilon$,
+the outputs $\ket{q_0}$ and $\ket{q_1}$ are neither orthogonal nor equal,
+so their projectors do not commute. The classical records still specify
+a product-state preparation, but the information stored in $Q$ no longer
+admits a common classical basis. The weighted variances measure the
+small eigenvalues created by this change.

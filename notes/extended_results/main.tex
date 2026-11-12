@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
+pdftitle={The Zhang--Yeung inequality under quantum conditioning}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\title{The Zhang--Yeung inequality\\under quantum conditioning}
+\author{}
+\date{11 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Zhang--Yeung inequality is not preserved when every entropy is
+conditioned on a common quantum memory. We give explicit finite-dimensional
+counterexamples with exact sign certificates, including a fully separable
+five-qubit state and a full-rank perturbation, a sparse analytic pure-state
+family, and a classical distribution whose purification realizes a negative
+dual Zhang--Yeung functional. A type-class construction gives a pure
+counterexample with every marginal spectrum flat and an invariant
+realization of multiplicity one. We explain how polymatroid duality becomes
+quantum conditioning under purification, including a construction with
+independent uniform classical registers, and relate this implication to
+Kaced's nonclosure theorem. Commuting dephasing maps give a further explicit
+example and rule out every finite repair by a specified conditional-mutual-
+information defect. For a natural one-parameter weakening, the exact
+threshold for validity under arbitrary quantum conditioning is $9/2$.
+\end{abstract}
+\tableofcontents
+\input{sections/notation}
+\input{sections/duality}
+\input{sections/classical_witness}
+\input{sections/finite_witnesses}
+\input{sections/dephasing}
+\input{sections/repairs}
+\input{sections/reproducibility}
+\clearpage
+\input{references}
+\end{document}
