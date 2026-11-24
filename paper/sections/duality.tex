@@ -26,13 +26,21 @@ In particular, the Shannon cone is closed under duality.
 For non-Shannon inequalities, classical validity of the formal dual
 requires an additional argument. For example, it follows when the
 original inequality is self-dual up to a permutation of the variables.
-In general it fails: Kaced exhibited a valid five-variable MMRV
-inequality whose formal dual is violated by a classical
-distribution~\cite{Kaced2018}. Four-variable nonclosure results were
-subsequently obtained in~\cite{WuLiuKang2023}. The family in
-Section~\ref{sec:dual-example} gives an explicit violation of the formal
-dual of Zhang--Yeung. We now relate this failure of classical duality
-to quantum conditioning.
+Makarychev, Makarychev, Romashchenko and Vereshchagin (MMRV) proved
+the five-variable inequality~\cite[Theorem~1, $n=2$]{MMRV2002}
+\[
+\begin{aligned}
+ I(A:B)\le {}& I(A:B\mid C)+I(A:B\mid D)+I(C:D)\\
+             &+I(A:B\mid E)+I(A:E\mid B)+I(B:E\mid A).
+\end{aligned}
+\]
+Setting $E=C$ recovers the Zhang--Yeung inequality~\eqref{eq:ordinary}.
+Kaced constructed a distribution on five binary variables that violates
+the formal dual of the MMRV inequality~\cite{Kaced2018}.
+Four-variable nonclosure results were
+subsequently obtained in~\cite{WuLiuKang2023}.
+
+\input{sections/further_examples}
 
 \subsection{Purification implements the complement operation}
 
@@ -111,29 +119,39 @@ every balanced functional annihilates it. Hence
 \end{equation}
 Applying this construction to $p_a$ gives a fully separable counterexample
 with independent uniform registers of dimensions $2,2,3,3$, and memory
-dimension twelve. At $a=128$, the proof above gives the explicit bound
+dimension twelve. At $a=128$, inequality~\eqref{eq:dual-negative} gives
 $\Z_Q<-1/11440$ bits. Correlations among the visible classical registers
 are therefore unnecessary for the violation.
 
-The same construction applies to Kaced's classical five-variable
-distribution violating the dual of the MMRV
-inequality~\cite{Kaced2018}. By~\eqref{eq:purification-dual}, its
-purification violates the quantum-conditioned MMRV inequality on six
-parties. Fourier measurement then gives a fully separable violation with
-five independent uniform classical registers. Thus Kaced's nonclosure
-theorem already implies an entropy separation between classical and
-fully separable quantum states on six parties. Since the conditioned
-MMRV inequality is balanced and classically valid, this also gives a
-counterexample to the Cadney--Linden--Winter conjecture as a consequence
-of Kaced's earlier classical theorem. Our six-state construction in
-Section~\ref{sec:analytic} gives an explicit five-qubit counterexample
-using Zhang--Yeung.
+Kaced's distribution on five classical bits violates the formal dual of
+the MMRV inequality~\cite{Kaced2018}. By~\eqref{eq:fourier-dual}, the
+five Fourier outcomes and the memory $Q$ form a fully separable
+six-party state violating conditioned MMRV. Since conditioned MMRV is
+balanced and valid for classical entropy, this already gives
+$\mathcal C_6\subsetneq\mathcal S_6$ and a counterexample to the
+Cadney--Linden--Winter conjecture. For Zhang--Yeung there are only four
+classical registers besides $Q$, so the violation gives
+$\mathcal C_5\subsetneq\mathcal S_5$. Section~\ref{sec:analytic}
+realizes this five-party separation with a mixture of six product
+states on five qubits.
+
+\begin{remark}[The four-party case]
+A four-party separation by~\eqref{eq:fourier-dual} would require a
+classical violation of a dual inequality on three variables, since the
+memory $Q$ supplies the fourth party. On three variables the closed
+classical entropy cone coincides with the Shannon cone,
+$\mathcal C_3=\Gamma_3$ (Section~\ref{sec:cones}), and is therefore
+closed under polymatroid duality~\cite{Kaced2018}. Thus for every
+balanced inequality $L\ge0$ valid on $\mathcal C_3$ and every
+$h\in\mathcal C_3$, we have $L^\perp(h)=L(h^\perp)\ge0$.
+Whether $\mathcal C_4=\mathcal S_4$ remains open.
+\end{remark}
 
 \paragraph{Reproducibility.}
-The accompanying code checks the six-branch variance table, the symbolic
-count identity~\eqref{eq:dual-counts}, the integer comparisons, and the
-rational interval~\eqref{eq:rational-gap}. These checks use exact
-arithmetic. A Lean formalization also proves the existence of a fully
+The accompanying code checks the six-branch variance table, the count
+identity~\eqref{eq:dual-counts}, and the integer comparisons in
+Section~\ref{sec:dual-example} using exact arithmetic.
+A Lean formalization also proves the existence of a fully
 separable five-qubit state with $\Z_Q<0$ for the family in
 Section~\ref{sec:analytic}, using density matrices, partial traces and
 von Neumann entropy.

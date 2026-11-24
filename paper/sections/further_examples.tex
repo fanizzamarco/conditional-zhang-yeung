@@ -1,66 +1,4 @@
-\section{Further examples}
-\label{sec:further}
-
-We next give an explicit rational counterexample and show that its
-violation persists under a full-rank perturbation. We then construct a
-classical family that yields quantum counterexamples through duality.
-
-\subsection{A rational five-qubit state and its full-rank perturbation}
-
-Consider the fully separable state
-\[
- \rho_* = \sum_x p_x\ket x\bra x\otimes\frac{r_xr_x^T}{r_x^Tr_x},
-\]
-with probabilities $p_x$ and real qubit amplitudes $r_x$ given by
-\begin{center}
-\begin{tabular}{ccc}
-\toprule
-$ABCD$&$p_x$&$r_x$\\\midrule
-$0100$&$3/28$&$(1,32)^T$\\
-$0010$&$8/28$&$(1,0)^T$\\
-$0110$&$1/28$&$(-3,32)^T$\\
-$1110$&$1/28$&$(0,1)^T$\\
-$1101$&$9/28$&$(1,32)^T$\\
-$0111$&$1/28$&$(1,8)^T$\\
-$1111$&$5/28$&$(0,1)^T$\\\bottomrule
-\end{tabular}
-\end{center}
-Its entries are rational. Evaluating the required entropies gives
-\begin{equation}\label{eq:rational-gap}
- -\frac{88680431829721}{10^{18}}
- \le (\Z_Q(\rho_*))_{\rm bits}
- \le-\frac{88680431829720}{10^{18}}<0.
-\end{equation}
-Every required marginal is a direct sum of rational two-by-two blocks.
-Their eigenvalues are quadratic radicals. Rational bounds for the square
-roots, followed by the convergent series
-\[
- \ln u=2\sum_{j=0}^{m-1}\frac{z^{2j+1}}{2j+1}+R_m,
- \quad z=\frac{u-1}{u+1},\qquad
- 0\le R_m\le\frac{2z^{2m+1}}{(2m+1)(1-z^2)},
-\]
-after range reduction to $1\le u\le2$, prove~\eqref{eq:rational-gap}.
-The accompanying code implements these bounds using exact arithmetic.
-
-The violation persists at full rank. Set $\eta=2^{-24}$ and
-\[
- \rho_{*,\eta}=(1-\eta)\rho_*+\eta I_{32}/32.
-\]
-This state is fully separable with smallest eigenvalue at least $2^{-29}$.
-Its trace distance from $\rho_*$ is at most $\eta$. The entropy continuity
-bound~\cite{Audenaert2007}, applied to the coefficients
-in~\eqref{eq:coefficients}, gives in bits
-\[
- |\Z_Q(\rho_{*,\eta})-\Z_Q(\rho_*)|
- \le66\eta+22h_2(\eta)<627\eta.
-\]
-Here $\sum_I|c_I|=22$ and
-$\sum_I|c_I|\log_2\dim(X_IQ)=66$; also
-$h_2(\eta)\le24\eta+\eta/\ln2$ and $\ln2>2/3$.
-Together with~\eqref{eq:rational-gap}, this yields
-$\Z_Q(\rho_{*,\eta})<-5.13\times10^{-5}$ bits.
-
-\subsection{A classical law with a negative dual}
+\subsection{A classical violation of the formal dual of Zhang--Yeung}
 \label{sec:dual-example}
 
 Let $a>0$ and $N_a=2a+30$. We define a classical distribution $p_a$
@@ -76,7 +14,9 @@ $0010,\ 1120$&$3$\\
 $0110,\ 0120,\ 1010,\ 1020$&$1$\\\bottomrule
 \end{tabular}
 \end{center}
-With complements taken inside $ABCD$, define
+For the coefficients in~\eqref{eq:coefficients}, both
+$\sum_I c_I$ and each $\sum_{I\ni i}c_I$ vanish. Hence
+\eqref{eq:dual-profile} gives, with complements taken inside $ABCD$,
 \[
  \Z^\perp(H)=\sum_Ic_IH(X_{I^c}).
 \]
@@ -103,6 +43,6 @@ Using $\ln2>2/3$, we obtain
  <\left(\frac{48}{a}-\frac25\right)\ln2\le0
  \qquad(a\ge120).
 \end{equation}
-Thus $\Z^\perp$ is negative on a classical distribution for every
-$a\ge120$. In the next section, we show that this gives both a pure-state
-and a fully separable violation of~\eqref{eq:conditioned}.
+Thus $\Z^\perp(H_{p_a})<0$ for every $a\ge120$. We now use purification
+to turn this classical violation into a violation of the conditioned
+inequality~\eqref{eq:conditioned}.

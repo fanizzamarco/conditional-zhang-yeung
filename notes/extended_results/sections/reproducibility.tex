@@ -1,11 +1,10 @@
 \section{Exact certificates and reproducibility}
 \label{sec:reproducibility}
 
-The companion repository contains the state data, the programs used in
+The repository for the paper contains the state data, the programs used in
 the finite sign arguments, and their machine-readable certificates.
-All files use the convention in Section~\ref{sec:notation}. Entropy
-values are in bits unless a quantity is explicitly labelled in natural
-logarithm units. The finite certificates have the following roles.
+We use the units of Section~\ref{sec:notation}. The following seven
+checks concern the constructions in this companion.
 
 \begin{description}
 \item[Algebraic identities.]
@@ -48,8 +47,10 @@ root, execute
 python3 -m pip install -r requirements.txt
 python3 code/run_all.py
 \end{verbatim}
-The second command regenerates the seven JSON certificates and the
-validation record in \texttt{certificates/validation.json}.
+The second command runs these seven checks together with the checks for
+the six-product-state witness and the twelve-atom dual family in the main
+paper. It writes all nine certificates and the validation record to
+\texttt{certificates/}.
 Each individual program also
 accepts \texttt{--output PATH}, or \texttt{--output -} for standard output.
 The programs resolve their input paths from their own location and can
@@ -58,6 +59,6 @@ therefore also be invoked from another working directory.
 The parameter-uniform results are proved analytically in the preceding
 sections: the finite certificates supply exact instances and algebraic
 checks, while the asymptotic estimates establish the full range of
-parameters. The manuscript can be rebuilt with \texttt{make paper};
-this requires a LaTeX installation with \texttt{latexmk} and
-\texttt{pdflatex}.
+parameters. From the repository root, \texttt{make companion} rebuilds
+this document at \texttt{paper/additional\_constructions.pdf} using
+\texttt{latexmk} and \texttt{pdflatex}.

@@ -7,7 +7,7 @@
 \usepackage[dvipsnames]{xcolor}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-pdftitle={The Zhang--Yeung inequality under quantum conditioning}}
+pdftitle={Additional constructions for the quantum-conditioned Zhang--Yeung inequality}}
 \DeclareMathOperator{\Tr}{Tr}
 \DeclareMathOperator{\diag}{diag}
 \DeclareMathOperator{\spec}{spec}
@@ -29,32 +29,30 @@ pdftitle={The Zhang--Yeung inequality under quantum conditioning}}
 \numberwithin{equation}{section}
 \setlength{\emergencystretch}{3em}
 \allowdisplaybreaks[2]
-\title{The Zhang--Yeung inequality\\under quantum conditioning}
+\title{Additional constructions for the\\quantum-conditioned Zhang--Yeung inequality}
 \author{}
-\date{11 November 2026}
+\date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-The Zhang--Yeung inequality is not preserved when every entropy is
-conditioned on a common quantum memory. We give explicit finite-dimensional
-counterexamples with exact sign certificates, including a fully separable
-five-qubit state and a full-rank perturbation, a sparse analytic pure-state
-family, and a classical distribution whose purification realizes a negative
-dual Zhang--Yeung functional. A type-class construction gives a pure
-counterexample with every marginal spectrum flat and an invariant
-realization of multiplicity one. We explain how polymatroid duality becomes
-quantum conditioning under purification, including a construction with
-independent uniform classical registers, and relate this implication to
-Kaced's nonclosure theorem. Commuting dephasing maps give a further explicit
-example and rule out every finite repair by a specified conditional-mutual-
-information defect. For a natural one-parameter weakening, the exact
-threshold for validity under arbitrary quantum conditioning is $9/2$.
+This companion to \emph{An entropy witness of quantumness without
+entanglement} collects further violations of the Zhang--Yeung inequality
+conditioned on a common quantum memory. We give a rational mixture of
+seven product states on five qubits, a full-rank perturbation, and a
+sparse pure-state family. A ten-atom classical distribution gives both a
+purification and a fully separable realization with independent uniform
+registers. Its type class yields a pure state with flat marginal spectra
+and a one-dimensional invariant space. Independent-bit dephasing examples
+rule out a finite correction by three conditional mutual informations,
+and a full-rank family establishes the sharp threshold $9/2$ for a
+one-parameter weakening. We include the proofs and identify the exact
+certificates for the finite examples.
 \end{abstract}
 \tableofcontents
 \input{sections/notation}
+\input{sections/finite_witnesses}
 \input{sections/duality}
 \input{sections/classical_witness}
-\input{sections/finite_witnesses}
 \input{sections/dephasing}
 \input{sections/repairs}
 \input{sections/reproducibility}

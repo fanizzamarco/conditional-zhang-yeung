@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-12",
+  "revision": "2026-11-24",
   "sources": [
     {
       "filename": "research_note.pdf",
@@ -14,17 +14,17 @@
         },
         {
           "source": "2.1–2.2, pages 3–4",
-          "manuscript": "4.1",
+          "manuscript": "Companion, Section 2 (Theorem 2.1)",
           "content": "Rational seven-state witness and full-rank perturbation"
         },
         {
           "source": "3.1–3.2, pages 8–9",
-          "manuscript": "4.2 and 5.2",
+          "manuscript": "4.2–4.4",
           "content": "Twelve-atom dual family and purification"
         },
         {
           "source": "3.5, page 11",
-          "manuscript": "5",
+          "manuscript": "4.1 and 4.4",
           "content": "Classical duality and Kaced precedent"
         }
       ]
@@ -43,6 +43,6 @@
       ]
     }
   ],
-  "notation": "ABCD party order as in research_note.pdf; analytic logarithms natural, numerical values explicitly labelled in bits",
-  "selection": "Compact paper: six-state analytic witness, finite rational five-qubit witness, twelve-atom dual family, and general purification/Fourier mechanism. Other results remain outside the main manuscript."
+  "notation": "Both documents use ABCD order. The main paper uses natural logarithms unless a value is labelled in bits. The companion gives entropy values in bits unless natural logarithms are specified.",
+  "selection": "The main paper contains the six-state analytic witness, the twelve-atom dual family, and the purification and Fourier constructions. The companion collects the other constructions from the earlier drafts."
 }
