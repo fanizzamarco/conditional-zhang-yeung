@@ -1,4 +1,4 @@
-# An entropy witness of quantumness without entanglement
+# Quantum entropies violate classical entropy inequalities without entanglement
 
 A compact manuscript on an entropy inequality that holds for every classical distribution and fails for fully separable states of five qubits.
 
@@ -6,7 +6,7 @@ The example refutes the Cadney–Linden–Winter conjecture that all balanced cl
 
 | Document | PDF | LaTeX source |
 |---|---|---|
-| Main paper | [An entropy witness of quantumness without entanglement](paper/conditional_zhang_yeung.pdf) | [paper/main.tex](paper/main.tex) |
+| Main paper | [Quantum entropies violate classical entropy inequalities without entanglement](paper/conditional_zhang_yeung.pdf) | [paper/main.tex](paper/main.tex) |
 | Companion | [Additional constructions](paper/additional_constructions.pdf) | [notes/extended_results/main.tex](notes/extended_results/main.tex) |
 
 ## The manuscript
