@@ -2,11 +2,10 @@
 \label{sec:analytic}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-At $\varepsilon=0$, let the memory record $B$ exactly. Conditioning on
-$Q$ then fixes $B$, so the four terms in~\eqref{eq:conditioned} with
-$B$ as an argument vanish. The six branches in~\eqref{eq:six-branches}
-are chosen to make the other two terms vanish as well. The $B=0$ branch
-is deterministic, and for $B=1$ the weights give
+At $\varepsilon=0$, let the memory record $B$ exactly.
+Conditioning on $Q$ then fixes $B$, so the four terms in~\eqref{eq:conditioned} with $B$ as an argument vanish.
+The six branches in~\eqref{eq:six-branches} are chosen to make the other two terms vanish as well.
+The $B=0$ branch is deterministic, and for $B=1$ the weights give
 \[
  \Pr(A=0\mid B=1,C=c)=\Pr(D=0\mid B=1,C=c)=\tfrac23
  \qquad(c=0,1).
@@ -16,19 +15,17 @@ Thus $A$ and $D$ are each independent of $C$ given $B$, and
  \Z_Q(\rho_0)=I(A:C\mid B)+I(C:D\mid B)=0.
 \]
 
-We keep these probabilities fixed and tilt the memory so that
-$I(A:B\mid Q)$ grows faster than the sum of the positive terms.
-The $B=0$ branch retains $\ket0$. On each $B=1$ branch $x$, prepare
-$\ket{q_{t_x}}$, where
+We keep these probabilities fixed and tilt the memory so that $I(A:B\mid Q)$ exceeds the sum of the positive terms at leading order.
+The $B=0$ branch retains $\ket0$.
+On each $B=1$ branch $x$, prepare $\ket{q_{t_x}}$, where
 \[
  \ket{q_t}=\frac{\ket1+\varepsilon t\ket0}{\sqrt{1+\varepsilon^2t^2}},
  \qquad
  \left.\frac{d}{d\varepsilon}\langle0\mid q_t\rangle
  \right|_{\varepsilon=0}=t.
 \]
-Thus the \emph{slope} $t_x$ is the initial rate of change of the
-$\ket0$ amplitude on branch $x$. The resulting mixture of six product
-states is
+Thus the \emph{slope} $t_x$ is the initial rate of change of the $\ket0$ amplitude on branch $x$.
+The resulting mixture of six product states is
 \begin{equation}\label{eq:six-branches}
 \begin{array}{c|c|c}
  ABCD&p_x&\ket{\psi_x(\varepsilon)}_Q\\\hline
@@ -44,9 +41,8 @@ states is
                     \ket{\psi_x(\varepsilon)}\bra{\psi_x(\varepsilon)}.
 \end{equation}
 
-To see which terms the tilt affects, put $s_I=S(X_IQ)$ and
-$s_\varnothing=S(Q)$. Grouping~\eqref{eq:conditioned} as
-$\Z_Q(\rho_\varepsilon)=R_1+R_2+R_3$ gives
+To see which terms the tilt affects, put $s_I=S(X_IQ)$ and $s_\varnothing=S(Q)$.
+Grouping~\eqref{eq:conditioned} as $\Z_Q(\rho_\varepsilon)=R_1+R_2+R_3$ gives
 \begin{subequations}\label{eq:six-branch-rows}
 \begin{align}
  R_1 &= I(A:C\mid BQ)+I(B:C\mid AQ)+I(C:D\mid Q) \notag\\
@@ -59,17 +55,16 @@ $\Z_Q(\rho_\varepsilon)=R_1+R_2+R_3$ gives
          \label{eq:six-branch-negative}
 \end{align}
 \end{subequations}
-To evaluate $s_I$ for any $I$, fix the retained classical bits
-$X_I=z$. This selects a
-$2\times2$ matrix on $Q$, the \emph{block} $M^I_z$. If
-$G=\{x:x_I=z\}$, then
+To evaluate $s_I$ for any $I$, fix an outcome $X_I=z$ of positive probability.
+This selects a $2\times2$ matrix on $Q$, the \emph{block} $M^I_z$.
+If $G=\{x:x_I=z\}$, then
 \[
  \rho_{X_IQ}=\sum_z\ket z\bra z\otimes M^I_z,\qquad
  M^I_z=\sum_{x\in G} p_x\ket{\psi_x}\bra{\psi_x},\qquad
  P_G=\Tr M^I_z=\sum_{x\in G}p_x.
 \]
-If $0010\notin G$, all branches in $G$ have $B=1$. Let $\bar t_G$ be
-their mean slope under the conditional probabilities $p_x/P_G$, and put
+If $0010\notin G$, all branches in $G$ have $B=1$.
+Let $\bar t_G$ be their mean slope under the conditional probabilities $p_x/P_G$, and put
 \[
  \bar t_G=\frac{1}{P_G}\sum_{x\in G}p_xt_x,\qquad
  a_G=\sum_{x\in G}p_x(t_x-\bar t_G)^2.
@@ -82,16 +77,13 @@ Expanding the determinant gives
  \right]+O(\varepsilon^4)
  =P_G a_G\varepsilon^2+O(\varepsilon^4).
 \]
-Since the trace is $P_G$, the smaller eigenvalue is
-$\det M^I_z/P_G+O(\varepsilon^4)=a_G\varepsilon^2+O(\varepsilon^4)$.
-The smaller eigenvalue contributes $a_G L_\varepsilon+O(\varepsilon^2)$
-to the block entropy, where $L_\varepsilon=-\varepsilon^2\ln\varepsilon^2$.
+Since the trace is $P_G$, the smaller eigenvalue is $\det M^I_z/P_G+O(\varepsilon^4)=a_G\varepsilon^2+O(\varepsilon^4)$.
+The smaller eigenvalue contributes $a_G L_\varepsilon+O(\varepsilon^2)$ to the block entropy, where $L_\varepsilon=-\varepsilon^2\ln\varepsilon^2$.
 The contribution from the larger eigenvalue changes by $O(\varepsilon^2)$.
 
-The branch $0010$ alone gives a constant block. When it shares a block
-with other branches, the eigenvalues at zero are $1/7$ and $P_G-1/7>0$.
-The entropy is then analytic and even in $\varepsilon$ (reversing the
-tilt conjugates the block by $\diag(-1,1)$), so its change is $O(\varepsilon^2)$.
+The branch $0010$ alone gives a constant block.
+When it shares a block with other branches, the eigenvalues at zero are $1/7$ and $P_G-1/7>0$.
+The entropy is then analytic and even in $\varepsilon$ (reversing the tilt conjugates the block by $\diag(-1,1)$), so its change is $O(\varepsilon^2)$.
 Summing the block entropies now gives
 \[
  s_I(\varepsilon)-s_I(0)=a_I L_\varepsilon+O(\varepsilon^2),\qquad
@@ -104,8 +96,7 @@ For the six branches in~\eqref{eq:six-branches}, the sums are
  21a_I&0&6&34&2&0&33&0&26&0&18&0&24&18
 \end{array}
 \]
-All three rows vanish at zero, so substituting these coefficients into
-their exact entropy expansions gives
+All three rows vanish at zero, so substituting these coefficients into their exact entropy expansions gives
 \[
 \begin{aligned}
  \eqref{eq:six-branch-positive}\quad R_1
@@ -117,13 +108,11 @@ their exact entropy expansions gives
     &= -(6+34-33)L_\varepsilon/21+O(\varepsilon^2).
 \end{aligned}
 \]
-Thus the increase in $I(A:B\mid Q)$ exceeds the combined increase in
-the positive terms by $L_\varepsilon/21+O(\varepsilon^2)$. Since
-$L_\varepsilon/\varepsilon^2\to+\infty$ as $\varepsilon\to0$, we obtain
-\[
+Thus the increase in $I(A:B\mid Q)$ exceeds the combined increase in the positive terms by $L_\varepsilon/21+O(\varepsilon^2)$.
+Since $L_\varepsilon/\varepsilon^2\to+\infty$ as $\varepsilon\to0$, we obtain
+\begin{equation}\label{eq:six-branch-asymptotic}
  \Z_Q(\rho_\varepsilon)=R_1+R_2+R_3
  =-L_\varepsilon/21+O(\varepsilon^2)<0
-\]
-for all sufficiently small nonzero $\varepsilon$, as claimed
-in~\eqref{eq:main-asymptotic}.
+\end{equation}
+for all sufficiently small nonzero $\varepsilon$.
 \end{proof}

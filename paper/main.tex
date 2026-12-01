@@ -5,9 +5,11 @@
 \usepackage[margin=27mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
 \usepackage[dvipsnames]{xcolor}
+\usepackage{soul}
+\newcommand{\reviewcut}[1]{\hl{#1}} % Yellow marks optional cuts.
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,
-pdftitle={An entropy witness of quantumness without entanglement}}
+pdftitle={Quantum entropies violate classical entropy inequalities without entanglement},pdfauthor={Marco Fanizza}}
 \DeclareMathOperator{\Tr}{Tr}
 \DeclareMathOperator{\diag}{diag}
 \DeclareMathOperator{\spec}{spec}
@@ -29,33 +31,38 @@ pdftitle={An entropy witness of quantumness without entanglement}}
 \numberwithin{equation}{section}
 \setlength{\emergencystretch}{3em}
 \allowdisplaybreaks[2]
-\title{An entropy witness of quantumness\\without entanglement}
-\author{}
-\date{12 November 2026}
+\title{Quantum entropies violate classical entropy inequalities\\without entanglement}
+\author{Marco Fanizza\\
+  \small Inria, Télécom Paris--LTCI, Institut Polytechnique de Paris, Palaiseau, France}
+\date{2 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We show there exist fully separable states whose entropy vectors cannot
-be approximated arbitrarily well by classical entropy vectors.
-Our example is a mixture of six product states on four classical bits
-and one qubit memory that violates the Zhang--Yeung
-inequality conditioned on the memory. This gives a counterexample to the
-conjecture of Cadney, Linden and Winter that balanced classical entropy
-inequalities remain valid for von Neumann entropy. More generally, we relate
-quantum conditioning to polymatroid duality. We show
-how a classical violation of a formal dual inequality gives a
-quantum-conditioned violation by purification, and how local Fourier
-measurements produce a fully separable realization with independent
-uniform classical registers. Applied to Kaced's five-variable classical
-counterexample, the Fourier construction already separates the classical
-and fully separable entropy cones on six parties. The conditioned
-Zhang--Yeung inequality gives this separation on five parties.
+We show that there exist fully separable states whose entropy vectors cannot be approximated arbitrarily well by classical entropy vectors.
+We prove the separation by exhibiting a fully separable state that violates a balanced classical entropy inequality, disproving the conjecture of Cadney, Linden and Winter.
+One approach to proving the separation uses the relation between quantum conditioning and polymatroid duality: we show, by purification, that a classical violation of the formal dual of a balanced inequality gives a violation of the corresponding quantum-conditioned inequality, and that local Fourier measurements produce a fully separable realization with independent uniform classical registers.
+The five-variable nonclosure theorem of Kaced and the four-variable theorem of Wu, Liu and Kang thus imply separations of the classical and fully separable entropy cones on six and five parties, respectively.
+We go further by exhibiting a family of states, consisting of mixtures of six product states on four classical bits and one qubit, violating the unconstrained Zhang--Yeung inequality conditioned on the qubit system.
+Such mixtures can be arbitrarily close in trace distance to a fully classical state, proving the existence of a classical entropy inequality whose violation witnesses even the faintest amount of quantumness without entanglement.
 \end{abstract}
+
+\noindent\textit{AI statement.} Large language models generated the results and most of the text.
+The author has reorganized the material and takes responsibility for the correctness of its content.
+
 \input{sections/result}
 \input{sections/cones}
 \input{sections/analytic_example}
 \input{sections/duality}
 \appendix
 \input{sections/fermionic_gaussian}
+\input{sections/further_examples}
+\paragraph{Reproducibility.}
+The accompanying code checks the six-branch variance table, the count identity~\eqref{eq:dual-counts}, and the integer comparisons in Appendix~\ref{sec:dual-example} using exact arithmetic.
+A Lean formalization also proves the existence of a fully separable five-qubit state with $\Z_Q<0$ for the family in Section~\ref{sec:analytic}, using density matrices, partial traces and von Neumann entropy.
+The code and Lean formalization are available at \url{https://github.com/fanizzamarco/conditional-zhang-yeung}.
+
+\section*{Acknowledgements}
+I thank Matthias Christandl, Thomas C.~Fraser and Andreas Winter for helpful discussions.
+
 \input{references}
 \end{document}

@@ -1,157 +1,88 @@
-\section{Duality, purification and quantum conditioning}
+\section{A fully separable realization by Fourier measurement}
 \label{sec:duality}
 
-\subsection{Classical validity of dual inequalities}
-
-Let $N=\{1,\ldots,n\}$ and $h(\varnothing)=0$. Polymatroid duality
-acts on a set function by
-\begin{equation}\label{eq:dual-profile}
- h^\perp(J)=h(N\setminus J)-h(N)+\sum_{i\in J}h(\{i\}).
-\end{equation}
-For $L(h)=\sum_Jc_Jh(J)$, define the formal dual
-$L^\perp(h)=L(h^\perp)$. Throughout this section, duality refers to
-the operation~\eqref{eq:dual-profile}.
-
-Duality preserves the Shannon inequalities. For disjoint sets
-$U,V,W,T$ partitioning $N$, direct expansion gives
-\begin{equation}\label{eq:dual-cmi}
- [I(U:V\mid W)]^\perp=I(U:V\mid T).
-\end{equation}
-The other elemental Shannon inequalities are
-$H(X_i\mid X_{N\setminus\{i\}})\ge0$; their duals are zero.
-Consequently, the formal dual of any nonnegative combination of
-elemental Shannon inequalities is again a valid classical inequality.
-In particular, the Shannon cone is closed under duality.
-
-For non-Shannon inequalities, classical validity of the formal dual
-requires an additional argument. For example, it follows when the
-original inequality is self-dual up to a permutation of the variables.
-Makarychev, Makarychev, Romashchenko and Vereshchagin (MMRV) proved
-the five-variable inequality~\cite[Theorem~1, $n=2$]{MMRV2002}
-\[
-\begin{aligned}
- I(A:B)\le {}& I(A:B\mid C)+I(A:B\mid D)+I(C:D)\\
-             &+I(A:B\mid E)+I(A:E\mid B)+I(B:E\mid A).
-\end{aligned}
-\]
-Setting $E=C$ recovers the Zhang--Yeung inequality~\eqref{eq:ordinary}.
-Kaced constructed a distribution on five binary variables that violates
-the formal dual of the MMRV inequality~\cite{Kaced2018}.
-Four-variable nonclosure results were
-subsequently obtained in~\cite{WuLiuKang2023}.
-
-\input{sections/further_examples}
-
-\subsection{Purification implements the complement operation}
-
-For a balanced functional $L$, meaning
-$\sum_{J\ni i}c_J=0$ for each $i$, the singleton terms
-in~\eqref{eq:dual-profile} cancel:
-\begin{equation}\label{eq:balanced-dual}
- L^\perp(h)=\sum_Jc_Jh(N\setminus J)-\gamma h(N),
- \qquad \gamma=\sum_Jc_J.
-\end{equation}
-For Zhang--Yeung, we also have $\gamma=0$; this does not follow from
-balance alone.
-
-Let $\ket\Psi_{A_NQ}$ purify a state $\sigma_{A_N}$ and set
-$h(J)=S(A_J)_\sigma$. Purity gives
-\begin{equation}\label{eq:purification}
- S(A_J\mid Q)_\Psi=S(A_{N\setminus J})_\sigma-S(A_N)_\sigma.
-\end{equation}
-Therefore, for every balanced $L$,
-\begin{equation}\label{eq:purification-dual}
- L\bigl(S(A_J\mid Q)_\Psi\bigr)=L^\perp(h).
-\end{equation}
-Hence a classical distribution with $L^\perp(h)<0$ gives a
-quantum-conditioned violation of $L$ by purification. If $L\ge0$ is
-classically valid, its conditioned version is also classically valid by
-averaging conditional distributions. Equation~\eqref{eq:purification-dual}
-therefore turns a failure of classical duality into a separation between
-classical and quantum entropy vectors on one additional party.
-
-For the law $p_a$ of Section~\ref{sec:dual-example}, take the canonical
-purification
-\[
- \ket{\Psi_a}_{ABCDQ}
- =\sum_{y:\,p_a(y)>0}\sqrt{p_a(y)}\ket y_{ABCD}\ket y_Q.
-\]
-Its local dimensions are $(2,2,3,3,12)$ and
-$\Z_Q(\Psi_a)=\Z^\perp(H_{p_a})<0$ for $a\ge120$.
-We next show that local measurements yield a fully separable state with
-the same value of $\Z_Q$.
-
-\subsection{A fully separable realization by Fourier measurement}
-
-Representations of quantum entropy profiles by classical registers
-correlated with quantum memory, up to modular corrections, were
-discussed by Winter~\cite[pp.~49--50]{Winter2021}. Here we obtain the
-complementary profile of a classical distribution by local Fourier
-measurements of its canonical purification.
-
-Let $p(y)$ be any classical law on
-$\prod_i\{0,\ldots,d_i-1\}$, let $h(J)=H(Y_J)$, and put
-$d_J=\prod_{i\in J}d_i$.
-We measure each $A_i$ of the canonical purification in its Fourier basis
-and store the outcomes in classical registers $X_i$. The resulting state is
+Let $Y_N=(Y_1,\ldots,Y_n)$ have joint law $p$, with $Y_i$ taking values in $\{0,\ldots,d_i-1\}$.
+Write $h(J)=H(Y_J)$, $d_J=\prod_{i\in J}d_i$, and $J^c=N\setminus J$.
+Measure each $A_i$ in the canonical purification~\eqref{eq:canonical-purification} in its Fourier basis and record the outcome in a separate classical register $X_i$.
+The resulting state is
 \begin{equation}\label{eq:fourier-state}
  \omega_{X_NQ}=\frac1{d_N}\sum_x\ket x\bra x\otimes
                   \ket{\phi_x}\bra{\phi_x},\qquad
  \ket{\phi_x}=\sum_y\sqrt{p(y)}
-       e^{-2\pi\mathrm{i}\sum_i x_iy_i/d_i}\ket y_Q.
+       e^{-2\pi\mathrm{i}\sum_i x_i y_i/d_i}\ket y_Q .
 \end{equation}
-Every $\ket{\phi_x}$ is normalized. The state is fully separable and
-the $X_i$ are independent and uniform. It satisfies
+
+\begin{proposition}[Conditional entropies of the Fourier outcomes]\label{prop:fourier-realization}
+The state $\omega$ in~\eqref{eq:fourier-state} is fully separable across $X_1,\ldots,X_n,Q$, and the $X_i$ are independent and uniform.
+For every $J\subseteq N$,
 \begin{equation}\label{eq:fourier-profile}
- S(X_J\mid Q)_\omega=\ln d_J+h(N\setminus J)-h(N).
+ S(X_J\mid Q)_\omega=\ln d_J+h(J^c)-h(N).
 \end{equation}
-Indeed, after averaging the phases over $x_{J^c}$ with $x_J$ fixed,
-the conditional memory state splits into orthogonal rank-one
-blocks indexed by $y_{J^c}$. Their eigenvalues are the marginal
-probabilities $p_{J^c}(y_{J^c})$. Thus its entropy is $h(J^c)$,
-independently of $x_J$. Since $X_J$ is uniform and $S(Q)=h(N)$,
-the classical--quantum entropy formula proves~\eqref{eq:fourier-profile}.
-
-The additional term $\ln d_J=\sum_{i\in J}\ln d_i$ is modular, so
-every balanced functional annihilates it. Hence
+Consequently, for every balanced linear functional $L(f)=\sum_J c_J f(J)$,
 \begin{equation}\label{eq:fourier-dual}
- L\bigl(S(X_J\mid Q)_\omega\bigr)=L^\perp(h).
+ \sum_J c_J S(X_J\mid Q)_\omega=L(h^\perp)=L^\perp(h).
 \end{equation}
-Applying this construction to $p_a$ gives a fully separable counterexample
-with independent uniform registers of dimensions $2,2,3,3$, and memory
-dimension twelve. At $a=128$, inequality~\eqref{eq:dual-negative} gives
-$\Z_Q<-1/11440$ bits. Correlations among the visible classical registers
-are therefore unnecessary for the violation.
+\end{proposition}
 
-Kaced's distribution on five classical bits violates the formal dual of
-the MMRV inequality~\cite{Kaced2018}. By~\eqref{eq:fourier-dual}, the
-five Fourier outcomes and the memory $Q$ form a fully separable
-six-party state violating conditioned MMRV. Since conditioned MMRV is
-balanced and valid for classical entropy, this already gives
-$\mathcal C_6\subsetneq\mathcal S_6$ and a counterexample to the
-Cadney--Linden--Winter conjecture. For Zhang--Yeung there are only four
-classical registers besides $Q$, so the violation gives
-$\mathcal C_5\subsetneq\mathcal S_5$. Section~\ref{sec:analytic}
-realizes this five-party separation with a mixture of six product
-states on five qubits.
+\begin{proof}
+Each $\ket{\phi_x}$ has norm one, so each tuple $x$ has probability $1/d_N$.
+This gives independent uniform outcomes, and~\eqref{eq:fourier-state} expresses $\omega$ as a mixture of product states.
 
-\begin{remark}[The four-party case]
-A four-party separation by~\eqref{eq:fourier-dual} would require a
-classical violation of a dual inequality on three variables, since the
-memory $Q$ supplies the fourth party. On three variables the closed
-classical entropy cone coincides with the Shannon cone,
-$\mathcal C_3=\Gamma_3$ (Section~\ref{sec:cones}), and is therefore
-closed under polymatroid duality~\cite{Kaced2018}. Thus for every
-balanced inequality $L\ge0$ valid on $\mathcal C_3$ and every
-$h\in\mathcal C_3$, we have $L^\perp(h)=L(h^\perp)\ge0$.
-Whether $\mathcal C_4=\mathcal S_4$ remains open.
+Fix $J$ and split each tuple $y$ into $z=y_J$ and $w=y_{J^c}$.
+The purification is
+\[
+ \ket{\Psi_p}=\sum_{z,w}\sqrt{p(z,w)}\,
+       \ket z_{A_J}\ket w_{A_{J^c}}\ket{z,w}_Q .
+\]
+The label $z$ appears both in $A_J$ and in $Q$.
+Tracing out $A_N$ leaves $Q$ diagonal with eigenvalues $p(z,w)$.
+Averaging over the measurement outcomes preserves this marginal, so $S(Q)_\omega=H(Y_N)$.
+
+To compute $S(X_JQ)_\omega$, fix the observed outcome $x_J$.
+The unobserved outcomes $x_{J^c}$ are uniform, so the conditional state of $Q$ is
+\[
+\omega_{Q\mid x_J}
+   =\frac{1}{d_{J^c}}\sum_{x_{J^c}}
+       \ket{\phi_{(x_J,x_{J^c})}}\bra{\phi_{(x_J,x_{J^c})}} .
+\]
+Substituting the Fourier amplitudes from~\eqref{eq:fourier-state} gives
+\[
+ \begin{aligned}
+ \langle z,w|\omega_{Q\mid x_J}|z',w'\rangle
+   ={}&\sqrt{p(z,w)p(z',w')}\,
+        e^{-2\pi\mathrm{i}\sum_{i\in J}x_i(z_i-z_i')/d_i}\\
+     &\times\prod_{i\in J^c}
+        \underbrace{\left(\frac{1}{d_i}\sum_{k=0}^{d_i-1}
+            e^{-2\pi\mathrm{i}k(w_i-w_i')/d_i}\right)}_{\delta_{w_i,w_i'}} .
+ \end{aligned}
+\]
+When $w_i=w_i'$, the average is one, and when they differ the geometric sum vanishes.
+The product is therefore $\delta_{w,w'}$.
+Within a fixed $w$ the phases indexed by $x_J$ remain, and the matrix elements factor as an outer product.
+We can therefore write
+\[
+\omega_{Q\mid x_J}=\sum_w\ket{v_{x_J,w}}\bra{v_{x_J,w}},
+ \qquad
+ \ket{v_{x_J,w}}=\sum_z\sqrt{p(z,w)}\,
+       e^{-2\pi\mathrm{i}\sum_{i\in J}x_i z_i/d_i}\ket{z,w}_Q .
+\]
+Vectors belonging to different $w$ have orthogonal supports.
+Each $w$ with $p_{J^c}(w)>0$ thus contributes one rank-one block with eigenvalue $\lVert v_{x_J,w}\rVert^2=\sum_z p(z,w)=p_{J^c}(w)$.
+Each $x_J$ has probability $1/d_J$, so the nonzero eigenvalues of the joint state on $X_JQ$ are $p_{J^c}(w)/d_J$, one for each pair $(x_J,w)$ with $p_{J^c}(w)>0$.
+This gives $S(X_JQ)_\omega=\ln d_J+H(Y_{J^c})$.
+Subtracting $S(Q)_\omega$ proves~\eqref{eq:fourier-profile}.
+The same state $\omega$ gives this formula for every $J$.
+By the definition of the polymatroid dual~\eqref{eq:dual-profile},
+\[
+ S(X_J\mid Q)_\omega-h^\perp(J)
+     =\sum_{i\in J}\bigl(\ln d_i-h(\{i\})\bigr).
+\]
+After summing over $J$ with weights $c_J$, the coefficient of each $\ln d_i-h(\{i\})$ is $\sum_{J\ni i}c_J$, which vanishes by balance.
+This proves~\eqref{eq:fourier-dual}.
+\end{proof}
+
+\begin{remark}The construction of the separable states from measurements of the purification is not novel. For example, Renes and Boileau~\cite[Lemma~2]{RenesBoileau2008} proved the complementary-basis identity $I(X:M)=S(Z\mid E)$ for a pure state in which $M$ holds a coherent copy of the computational outcome $Z$ and $X$ is the Fourier outcome, giving $I(X_J:Q)_\omega=H(Y_J\mid Y_{J^c})$ here with $M=Q$ and $E=A_{J^c}$.
+In his OIST talk, Winter~\cite{WinterOIST2024} used random local Weyl shifts and phases to preserve balanced entropy expressions for an arbitrary quantum input.
+For the purification above, the change of basis $\ket{y+a}_{A_N}\ket y_Q\mapsto\ket a_{A_N}\ket y_Q$ separates the Weyl shift $a$ from the phase state $\ket{\phi_x}_Q$.
+Discarding the shift register and its classical record then gives precisely~\eqref{eq:fourier-state}.
 \end{remark}
-
-\paragraph{Reproducibility.}
-The accompanying code checks the six-branch variance table, the count
-identity~\eqref{eq:dual-counts}, and the integer comparisons in
-Section~\ref{sec:dual-example} using exact arithmetic.
-A Lean formalization also proves the existence of a fully
-separable five-qubit state with $\Z_Q<0$ for the family in
-Section~\ref{sec:analytic}, using density matrices, partial traces and
-von Neumann entropy.

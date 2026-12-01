@@ -1,67 +1,54 @@
 \section{Introduction and main result}
 
-Entropy inequalities constrain the correlations that can occur among the
-subsystems of a multipartite state. In this work, we show that these
-constraints can distinguish fully separable quantum states from classical
-probability distributions. We obtain this separation using the
-Zhang--Yeung inequality conditioned on a common quantum memory.
+Entropy inequalities constrain the correlations that can occur among the subsystems of a multipartite state.
+In this work, we show that these constraints can distinguish fully separable quantum states from classical probability distributions.
+We obtain this separation using the unconstrained Zhang--Yeung inequality conditioned on a common quantum memory.
 
-A fully classical state is diagonal in a local product basis. A fully
-separable state is a convex combination of product states, whose local
-factors need not be jointly diagonalizable. Our five-qubit construction
-uses four classical registers and one qubit memory. Thus noncommuting states in a
-single register suffice to violate an entropy inequality that holds for
-every classical distribution.
+%A fully classical state is diagonal in a local product basis.
+%A fully separable state is a convex combination of product states, whose local factors need not be jointly diagonalizable.
+%Our five-qubit construction uses four classical registers and one qubit memory.
+%Thus noncommuting states in a single register suffice to violate an entropy inequality that holds for every classical distribution.
 
-Let $S(R)=-\Tr\rho_R\ln\rho_R$ denote the von Neumann entropy of a
-marginal, and let
+Let $S(R)=-\Tr\rho_R\ln\rho_R$ denote the von Neumann entropy of a marginal, and let
 \[
  I(A:B\mid C)=S(AC)+S(BC)-S(C)-S(ABC)
 \]
-denote conditional mutual information. We use natural logarithms unless
-a numerical value is explicitly given in bits. For four classical
-variables, the Zhang--Yeung inequality~\cite{ZY1998} states that
-$\Z\ge0$, where
+denote conditional mutual information.
+We use natural logarithms unless a numerical value is explicitly given in bits.
+For four classical variables, we write the Zhang--Yeung inequality~\cite{ZY1998} in the form given by Dougherty, Freiling and Zeger~\cite[Theorem~3]{DFZ2011} as $\Z\ge0$, where
 \begin{equation}\label{eq:ordinary}
 \begin{split}
  \Z={}&2I(A:B\mid C)+I(A:C\mid B)+I(B:C\mid A)\\
       &+I(A:B\mid D)+I(C:D)-I(A:B).
 \end{split}
 \end{equation}
-We consider the corresponding quantity conditioned throughout on a
-further register $Q$:
+We consider the corresponding quantity conditioned throughout on a further register $Q$:
 \begin{equation}\label{eq:conditioned}
 \begin{split}
  \Z_Q={}&2I(A:B\mid CQ)+I(A:C\mid BQ)+I(B:C\mid AQ)\\
       &+I(A:B\mid DQ)+I(C:D\mid Q)-I(A:B\mid Q).
 \end{split}
 \end{equation}
-For five classical registers, $\Z_Q\ge0$ follows by applying
-Zhang--Yeung to each conditional distribution given $Q=q$ and averaging
-over $q$.
-Our main result shows that a quantum memory changes this conclusion,
-even for fully separable states.
+For five classical registers, $\Z_Q\ge0$ follows by applying Zhang--Yeung to each conditional distribution given $Q=q$ and averaging over $q$.
+Our main result shows that a quantum memory changes this conclusion, even for fully separable states.
 
 \begin{theorem}\label{thm:main}
-There are fully separable states of five qubits $A,B,C,D,Q$ for which
-$\Z_Q<0$. The first four registers can be classical. In particular, a
-six-product-state family satisfies
-\begin{equation}\label{eq:main-asymptotic}
- \Z_Q(\rho_\varepsilon)
- =\frac1{21}\varepsilon^2\ln\varepsilon^2+O(\varepsilon^2)<0
-\end{equation}
-for all sufficiently small nonzero $\varepsilon$.
+There are fully separable states of five qubits $A,B,C,D,Q$ for which $\Z_Q<0$.
+The first four registers can be classical.
+%In particular, a six-product-state family satisfies
+%\begin{equation}\label{eq:main-asymptotic}
+% \Z_Q(\rho_\varepsilon)
+% =\frac1{21}\varepsilon^2\ln\varepsilon^2+O(\varepsilon^2)<0
+%\end{equation}
+%for all sufficiently small nonzero $\varepsilon$.
 \end{theorem}
 
-Section~\ref{sec:analytic} proves~\eqref{eq:main-asymptotic} for the
-six-state family. A negative value of~\eqref{eq:conditioned} rules out
-every classical distribution with the same marginal entropies.
-The inequality therefore witnesses
-quantumness without entanglement.
+Section~\ref{sec:analytic} derives the asymptotic formula~\eqref{eq:six-branch-asymptotic} for the six-state family.
+A negative value of~\eqref{eq:conditioned} rules out every classical distribution with the same marginal entropies.
+The inequality therefore witnesses quantumness without entanglement.
 
-For the calculations below, write $X_I$ for the registers indexed by
-$I\subseteq\{A,B,C,D\}$. Expanding~\eqref{eq:ordinary} in entropies
-gives the coefficients
+For the calculations below, write $X_I$ for the registers indexed by $I\subseteq\{A,B,C,D\}$.
+Expanding~\eqref{eq:ordinary} in entropies gives the coefficients
 \begin{equation}\label{eq:coefficients}
 \begin{array}{c|rrrrrrrrrrr}
 I&A&B&C&AB&AC&BC&AD&BD&CD&ABC&ABD\\\hline
@@ -73,9 +60,62 @@ Thus, with $h_Q(I)=S(X_I\mid Q)=S(X_IQ)-S(Q)$,
 \begin{equation}\label{eq:conditional-functional}
  \Z_Q=\sum_I c_Ih_Q(I)=\sum_I c_IS(X_IQ).
 \end{equation}
-In particular, the classical five-party inequality $\Z_Q\ge0$ is
-balanced in every party, including $Q$.
-Theorem~\ref{thm:main} therefore gives a fully separable counterexample
-to the conjecture of Cadney, Linden and Winter that every balanced
-classical entropy inequality holds for von Neumann
-entropy~\cite[Sec.~VI]{Cadney2012}.
+In particular, the classical five-party inequality $\Z_Q\ge0$ is balanced in every party, including $Q$.
+Theorem~\ref{thm:main} therefore gives a fully separable counterexample to the conjecture of Cadney, Linden and Winter that every balanced classical entropy inequality holds for von Neumann entropy~\cite[Sec.~VI]{Cadney2012}.
+
+\paragraph{A duality approach.}
+A single classical distribution violating the formal dual of a balanced classical entropy inequality suffices to disprove the conjecture.
+The construction below turns such a distribution into a fully separable counterexample.
+%For a given distribution, this argument alone gives no bound on how close the resulting state is to a fully classical state.
+Conditioning on a classical register preserves a classical entropy inequality, since we can apply it to each conditional law and average.
+Now let $Q$ purify a state $\sigma$ on $n$ registers $A_1,\ldots,A_n$.
+Write $N=\{1,\ldots,n\}$ and $h(J)=S(A_J)_\sigma$, with $h(\varnothing)=0$.
+In the pure state $\ket\Psi_{A_NQ}$, the complement of $A_JQ$ is $A_{N\setminus J}$, and the complement of $Q$ is $A_N$.
+Hence
+\begin{equation}\label{eq:purification}
+ S(A_J\mid Q)_\Psi=S(A_JQ)_\Psi-S(Q)_\Psi
+                   =h(N\setminus J)-h(N).
+\end{equation}
+
+The same difference occurs in the polymatroid duality formula applied to $h$~\cite{Kaced2018},
+\begin{equation}\label{eq:dual-profile}
+ h^\perp(J)=h(N\setminus J)-h(N)+\sum_{i\in J}h(\{i\}).
+\end{equation}
+For a linear functional $L(h)=\sum_J c_Jh(J)$, its formal dual is $L^\perp(h)=L(h^\perp)$.
+If $L$ is balanced, each singleton entropy $h(\{i\})$ enters $L(h^\perp)$ with coefficient $\sum_{J\ni i}c_J=0$.
+Combining~\eqref{eq:purification} and~\eqref{eq:dual-profile} gives
+\begin{equation}\label{eq:purification-dual}
+ \sum_J c_J S(A_J\mid Q)_\Psi
+ =\sum_J c_J h(N\setminus J)-\Bigl(\sum_J c_J\Bigr)h(N)=L^\perp(h).
+\end{equation}
+For Zhang--Yeung, $\sum_J c_J=0$ as well, so the joint entropy $h(N)$ also drops out.
+
+Suppose now that $h$ is the entropy vector of a classical law $p$ and that $L^\perp(h)<0$.
+Its canonical purification
+\begin{equation}\label{eq:canonical-purification}
+ \ket{\Psi_p}_{A_NQ}=\sum_{y:\,p(y)>0}\sqrt{p(y)}\ket y_{A_N}\ket y_Q
+\end{equation}
+then violates $L$ conditioned on $Q$ by~\eqref{eq:purification-dual}.
+Measuring each $A_i$ in a Fourier basis leaves a pure state on $Q$ for each tuple of outcomes.
+Recording the outcomes in separate classical registers $X_i$ therefore gives a mixture of product states.
+Section~\ref{sec:duality} shows that the outcomes are independent and uniform and that $S(X_J\mid Q)=S(A_J\mid Q)_{\Psi_p}+\sum_{i\in J}\ln d_i$, where $d_i$ is the dimension of $A_i$.
+Balance cancels the terms $\ln d_i$, so the measured state has the same violation.
+
+In fact, violations of the duals of balanced inequalities have already appeared in the literature.
+Makarychev, Makarychev, Romashchenko and Vereshchagin (MMRV) proved the five-variable inequality~\cite[Theorem~1, $n=2$]{MMRV2002}
+\[
+\begin{aligned}
+ I(A:B)\le {}& I(A:B\mid C)+I(A:B\mid D)+I(C:D)\\
+             &+I(A:B\mid E)+I(A:E\mid B)+I(B:E\mid A).
+\end{aligned}
+\]
+Setting $E=C$ recovers the Zhang--Yeung inequality~\eqref{eq:ordinary}.
+Kaced's distribution on five classical bits violates the formal dual of the MMRV inequality~\cite{Kaced2018}.
+The five Fourier outcomes and the memory $Q$ therefore form a fully separable six-party state violating conditioned MMRV.
+Since conditioned MMRV is balanced and valid for classical entropy, this gives a six-party counterexample to the Cadney--Linden--Winter conjecture.
+Furthermore, Wu, Liu and Kang constructed a four-variable distribution violating the formal dual of Zhang--Yeung~\eqref{eq:ordinary}.
+For the entropy vector $h$ of their ten-atom law at $\varepsilon=1/500$, they found $\Z^\perp(h)\simeq-0.000415$ bits~\cite[Theorem~1, Table~I and Eqs.~(2), (5)]{WuLiuKang2023}.
+The four variables in their table take $3,2,2,3$ distinct values, respectively, and the ten atoms label an orthonormal basis of $Q$.
+Fourier measurement thus gives a fully separable five-party state with $\Z_Q=\Z^\perp(h)<0$.
+The classical and fully separable entropy cones therefore differ on both six and five parties.
+The six-product-state family of Section~\ref{sec:analytic} violates the same inequality on five qubits for all sufficiently small nonzero $\varepsilon$, even as $\rho_\varepsilon$ converges in trace distance to the fully classical state $\rho_0$.

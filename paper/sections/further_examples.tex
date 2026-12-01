@@ -1,9 +1,25 @@
-\subsection{A classical violation of the formal dual of Zhang--Yeung}
+\section{A classical violation of the formal dual of Zhang--Yeung}
 \label{sec:dual-example}
 
-Let $a>0$ and $N_a=2a+30$. We define a classical distribution $p_a$
-on twelve tuples by assigning each tuple in the table the indicated
-weight divided by $N_a$.
+Polymatroid duality~\eqref{eq:dual-profile} preserves the Shannon inequalities.
+For disjoint sets $U,V,W,T$ partitioning the set $N$ of variables, direct expansion gives
+\begin{equation}\label{eq:dual-cmi}
+ [I(U:V\mid W)]^\perp=I(U:V\mid T).
+\end{equation}
+The other elemental Shannon inequalities are $H(X_i\mid X_{N\setminus\{i\}})\ge0$; their duals are zero.
+Consequently, the formal dual of any nonnegative combination of elemental Shannon inequalities is again a valid classical inequality.
+In particular, the Shannon cone is closed under duality.
+
+Applying~\eqref{eq:dual-cmi} to the Zhang--Yeung functional~\eqref{eq:ordinary} gives
+\begin{equation}\label{eq:zy-dual-cmi}
+\begin{split}
+ \Z^\perp={}&2I(A:B\mid D)+I(A:C\mid D)+I(B:C\mid D)\\
+ &+I(A:B\mid C)+I(C:D\mid AB)-I(A:B\mid CD).
+\end{split}
+\end{equation}
+We give a classical law for which this expression is negative.
+Let $a>0$ and $N_a=2a+30$.
+Define $p_a$ on twelve tuples by assigning each tuple in the table the indicated weight divided by $N_a$.
 \begin{center}
 \begin{tabular}{lc}
 \toprule
@@ -14,16 +30,15 @@ $0010,\ 1120$&$3$\\
 $0110,\ 0120,\ 1010,\ 1020$&$1$\\\bottomrule
 \end{tabular}
 \end{center}
-For the coefficients in~\eqref{eq:coefficients}, both
-$\sum_I c_I$ and each $\sum_{I\ni i}c_I$ vanish. Hence
-\eqref{eq:dual-profile} gives, with complements taken inside $ABCD$,
+For the coefficients in~\eqref{eq:coefficients}, both $\sum_I c_I$ and each $\sum_{I\ni i}c_I$ vanish.
+Hence \eqref{eq:dual-profile} gives, with complements taken inside $ABCD$,
 \[
  \Z^\perp(H)=\sum_Ic_IH(X_{I^c}).
 \]
 For $f(x)=x\ln x$, collecting the marginal counts gives the identity
 \begin{equation}\label{eq:dual-counts}
  N_a\Z^\perp(H_{p_a})
- =2[f(a)-2f(a+4)+f(a+8)]+C_0,
+=2[f(a)-2f(a+4)+f(a+8)]+C_0,
 \end{equation}
 where $C_0=74\ln2-70\ln5+28\ln7+6\ln3$.
 The integer comparisons
@@ -43,6 +58,9 @@ Using $\ln2>2/3$, we obtain
  <\left(\frac{48}{a}-\frac25\right)\ln2\le0
  \qquad(a\ge120).
 \end{equation}
-Thus $\Z^\perp(H_{p_a})<0$ for every $a\ge120$. We now use purification
-to turn this classical violation into a violation of the conditioned
-inequality~\eqref{eq:conditioned}.
+Thus $\Z^\perp(H_{p_a})<0$ for every $a\ge120$.
+The canonical purification of $p_a$ has local dimensions $(2,2,3,3,12)$, and \eqref{eq:purification-dual} gives $\Z_Q(\Psi_{p_a})=\Z^\perp(H_{p_a})$.
+Applying the Fourier construction to $p_a$ gives a fully separable state with four classical outcome registers and a twelve-dimensional memory $Q$.
+After tracing out $Q$, each of the $2\cdot2\cdot3\cdot3=36$ possible tuples $(X_A,X_B,X_C,X_D)$ has probability $1/36$, so the four outcomes are mutually independent and uniform.
+At $a=128$, inequality~\eqref{eq:dual-negative} gives $\Z_Q<-1/11440$ bits.
+Although $I(X_A:X_B)=0$, the violation requires $I(X_A:X_B\mid Q)>0$, since this is the only term subtracted in~\eqref{eq:conditioned} and all the other terms are nonnegative.

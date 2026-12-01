@@ -1,24 +1,19 @@
 \section{Balanced entropy inequalities for fermionic Gaussian states}
 \label{app:fermionic-gaussian}
 
-Fermionic Gaussian states satisfy every balanced classical entropy
-inequality when the parties are groups of modes.
-Let $\Gamma$ be the
-real Majorana covariance matrix and put $K=(I+\mathrm i\Gamma)/2$.
-For a union $J$ of parties containing $m_J$ modes, the eigenvalues of
-the principal submatrix $K_J$ occur in pairs $x,1-x$ with $0\le x\le1$.
-Each pair contributes the binary entropy $h_2(x)$ to
-$S(J)$~\cite{HacklBianchi2021}. Writing $h_2$ as an integral and
-summing over pairs gives
+Fermionic Gaussian states satisfy every balanced classical entropy inequality when the parties are groups of modes.
+Let $\Gamma$ be the real Majorana covariance matrix and put $K=(I+\mathrm i\Gamma)/2$.
+For a union $J$ of parties containing $m_J$ modes, the eigenvalues of the principal submatrix $K_J$ occur in pairs $x,1-x$ with $0\le x\le1$.
+Each pair contributes the binary entropy $h_2(x)$ to $S(J)$~\cite{HacklBianchi2021}.
+Writing $h_2$ as an integral and summing over pairs gives
 \begin{align*}
  h_2(x)&=\int_0^\infty \ln\frac{(t+x)(t+1-x)}{t(t+1)}\,dt,\\
  S(J)&=\int_0^\infty
  \bigl[\ln\det(tI+K_J)-m_J\ln(t(t+1))\bigr]\,dt .
 \end{align*}
-For each $t>0$, let $Y_t$ be a circular complex Gaussian vector with
-covariance $tI+K$. Its marginal on $J$ has differential entropy
-$h(Y_{t,J})=\ln\det(tI+K_J)+2m_J\ln(\pi e)$. For a balanced classical
-inequality $\sum_J c_J H(X_J)\ge0$, we have $\sum_J c_Jm_J=0$.
+For each $t>0$, let $Y_t$ be a circular complex Gaussian vector with covariance $tI+K$.
+Its marginal on $J$ has differential entropy $h(Y_{t,J})=\ln\det(tI+K_J)+2m_J\ln(\pi e)$.
+For a balanced classical inequality $\sum_J c_J H(X_J)\ge0$, we have $\sum_J c_Jm_J=0$.
 Applying Chan's theorem~\cite[Theorem~2]{Chan2003} at each $t$ gives
 \[
  \sum_J c_JS(J)=\int_0^\infty \sum_J c_J h(Y_{t,J})\,dt\ge0 .
